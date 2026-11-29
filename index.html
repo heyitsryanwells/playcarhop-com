@@ -55,8 +55,8 @@
     .logo { width: min(300px, 72vw, 30vh); height: auto; }
     .scene {
       /* as big as fits with the logo and words on screen (290 x 432 is the scene's shape) */
-      width: min(760px, 100%, calc((100vh - 450px) * 1.49));
-      width: min(760px, 100%, calc((100svh - 450px) * 1.49));
+      width: min(760px, 100%, calc((100vh - 410px) * 1.49));
+      width: min(760px, 100%, calc((100svh - 410px) * 1.49));
       min-width: min(100%, 300px);
       border-radius: clamp(14px, 2.6vw, 26px);
       overflow: hidden;
@@ -70,20 +70,20 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
+      gap: 6px;
       font-weight: 560;
       color: var(--muted);
     }
-    .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; font-size: 16px; }
-    .links a { color: inherit; text-underline-offset: 3px; }
+    .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 14px; font-size: 12px; }
+    .links a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 2px; }
     .links a:hover, .links a:focus-visible { color: var(--navy); }
     .links a[aria-current] { text-decoration: none; color: var(--navy); }
     /* made with love in tennessee, with the cut-paper heart and butterfly */
-    .made { display: flex; align-items: center; gap: 5px; font-size: 15px; }
-    .made img { width: 1.5em; height: 1.5em; }
+    .made { display: flex; align-items: center; gap: 3px; font-size: 12px; }
+    .made img { width: 1.3em; height: 1.3em; }
     /* the logo, centred at the very bottom */
     .end { display: block; line-height: 0; margin-top: 4px; }
-    .end img { width: 96px; height: auto; }
+    .end img { width: 56px; height: auto; }
     /* phones turned sideways: the scene beside the logo and words, so it all fits */
     @media (orientation: landscape) and (max-height: 540px) {
       main {
