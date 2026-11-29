@@ -1,6 +1,6 @@
 # playcarhop.com
 
-The coming-soon page for carhop, a pretend drive-thru for iPad and iPhone.
+The coming-soon page for carhop, a pretend order taking game made for kids, for iPad and iPhone.
 Plain HTML, SVG and a little JavaScript: no build step, no analytics, no cookies.
 
 ## Files
@@ -13,6 +13,7 @@ Plain HTML, SVG and a little JavaScript: no build step, no analytics, no cookies
   car and customer put together the way the app does it. With Reduce Motion it's one still frame
 - `art.js`: the app's cut-paper car and customer parts (generated, don't edit by hand)
 - `logo.svg`: the app's logo
+- `heart.svg`, `butterfly.svg`: the footer's cut-paper heart and butterfly ("made with love in tennessee")
 - `og-image.png`: the link preview (1200 x 630)
 - `apple-touch-icon.png`, `favicon.ico`
 - `CNAME` keeps the custom domain on every deploy; `.nojekyll` serves the files as they are
