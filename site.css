@@ -31,6 +31,9 @@ h1 {
 }
 .updated { margin-top: 10px; text-align: center; font-size: 15px; font-weight: 560; color: var(--muted); }
 .lede { margin-top: 28px; font-size: 21px; line-height: 1.5; font-weight: 560; }
+/* the support page's contact lines, small and centred under the title */
+.contact { margin-top: 16px; text-align: center; text-wrap: balance; font-size: 16px; line-height: 1.6; font-weight: 560; color: var(--muted); }
+.contact a { color: var(--navy); }
 h2 {
   margin-top: 34px;
   padding-top: 26px;
