@@ -3,7 +3,9 @@
 //
 // A port of the app's rules for how customers and cars look (CustomerLook and
 // VehicleLook) and of its drive-up and drive-away motion, with the app's own
-// cut-paper art from art.js. With Reduce Motion it shows one still frame.
+// cut-paper art from art.js. When the scene's weather has falling snow (art.js's
+// snow), flakes drift down slowly in front of it all. With Reduce Motion it shows
+// one still frame, the snow included.
 (() => {
   "use strict";
   const A = window.CARHOP_ART;
@@ -222,26 +224,53 @@
     });
   }
 
+  // --- Falling snow, when the scene's weather has it ----------------------------------------
+  // A few flakes, slow and swaying gently, wrapping from the bottom back to the top.
+  const snowG = document.getElementById("snow");
+  const S = snowG && A.snow;
+  const [SW, SH] = A.scene.size;
+  const flakes = S ? Array.from({ length: S.flakes }, () => ({
+    x: Math.random() * SW, y: Math.random() * SH,
+    speed: lerp(S.speed[0], S.speed[1], Math.random()),                 // scene units a second
+    sway: lerp(2, 5, Math.random()), period: lerp(3, 6, Math.random()), phase: Math.random() * 2 * Math.PI,
+    r: lerp(S.radius[0], S.radius[1], Math.random()),
+  })) : [];
+  if (S) snowG.innerHTML = flakes.map(f => `<circle fill="${S.colour}" r="${f.r.toFixed(2)}"/>`).join("");
+  const flakeEls = S ? [...snowG.children] : [];
+
+  function renderSnow(time) {
+    flakes.forEach((f, i) => {
+      const span = SH + 2 * f.r;                               // from just above the top to just below the bottom
+      const y = (f.y + f.speed * time) % span - f.r;
+      const x = f.x + f.sway * Math.sin(2 * Math.PI * time / f.period + f.phase);
+      flakeEls[i].setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+    });
+  }
+  renderSnow(0);                                                      // in place before the first frame
+
   function nextCustomer() {
     const look = randomLook();
     return build(randomCar(look.shirt), look);
   }
 
   const still = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let fig = nextCustomer(), t = 0, last = null;
+  let fig = nextCustomer(), t = 0, snowT = 0, last = null;
   function frame(now) {
     const dt = last == null ? 0 : Math.min(0.1, (now - last) / 1000);   // no jump after a hidden tab
     last = now;
     if (still.matches) {
       render(fig, pose(T.still, fig.L));
+      renderSnow(snowT);                                                // the snow hangs still too
       return;                                                           // stays still until it changes
     }
     t += dt;
+    snowT += dt;
     if (t >= T.end) {
       t = 0;
       fig = nextCustomer();
     }
     render(fig, pose(t, fig.L));
+    renderSnow(snowT);
     requestAnimationFrame(frame);
   }
   still.addEventListener?.("change", () => { last = null; requestAnimationFrame(frame); });

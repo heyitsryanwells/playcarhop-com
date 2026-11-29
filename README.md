@@ -11,7 +11,8 @@ Plain HTML, SVG and a little JavaScript: no build step, no analytics, no cookies
 - `drive-thru.svg`: the restaurant from outside on a snowy evening, with bunting and a "coming soon" sign in the window
   (drawn by the app repo's tools/site/make_scene_data.py; its WEATHER setting picks the season)
 - `drive-thru.js`: customers drive up to the window, wave and drive off, each one a new
-  car and customer put together the way the app does it. With Reduce Motion it's one still frame
+  car and customer put together the way the app does it. When the scene's weather has falling
+  snow (art.js's `snow`), flakes drift down in front of it all. With Reduce Motion it's one still frame
 - `art.js`: the app's cut-paper car and customer parts (generated, don't edit by hand)
 - `logo.svg`: the app's logo
 - `heart.svg`, `butterfly.svg`: the footer's cut-paper heart and butterfly ("made with love in tennessee")
