@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>carhop · coming soon</title>
+  <meta name="description" content="taking orders soon! a calm pretend drive-thru for our little order takers, coming to iPad and iPhone.">
+  <meta name="theme-color" content="#FFF6EA">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://playcarhop.com/">
+  <meta property="og:site_name" content="carhop">
+  <meta property="og:title" content="carhop · coming soon">
+  <meta property="og:description" content="for our little order takers">
+  <meta property="og:image" content="https://playcarhop.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The carhop logo beside the order taker holding up a tray, with the words coming soon.">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root {
+      --paper: #FFF6EA;  /* the app's paper cream */
+      --navy: #3E4A5D;   /* the headset */
+      --muted: #4B5563;  /* the app's muted ink */
+      --lip: #B3BCC6;    /* the lane's darker edge */
+      --gap: clamp(20px, 3.5vh, 36px);
+    }
+    * { box-sizing: border-box; margin: 0; }
+    html { background: var(--paper); }
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--gap);
+      padding: 32px 16px;
+      color: var(--navy);
+      /* SF Pro Rounded on Apple devices, like the app; the system font elsewhere */
+      font-family: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      text-align: center;
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--gap);
+    }
+    h1 { line-height: 0; }
+    .logo { width: min(320px, 72vw, 34vh); height: auto; }
+    .scene {
+      /* as big as fits with the logo and words on screen (290 x 432 is the scene's shape) */
+      width: min(760px, 100%, calc((100vh - 400px) * 1.49));
+      width: min(760px, 100%, calc((100svh - 400px) * 1.49));
+      min-width: min(100%, 300px);
+      border-radius: clamp(14px, 2.6vw, 26px);
+      overflow: hidden;
+      background: #E6F1F8;
+      box-shadow: 0 clamp(5px, 1vh, 9px) 0 var(--lip);  /* a paper lip, like the app's buttons */
+    }
+    .scene svg { display: block; width: 100%; height: auto; }
+    .soon { font-size: clamp(40px, 9vw, 68px); font-weight: 760; line-height: 1.05; letter-spacing: -0.01em; }
+    .for { margin-top: 0.45em; font-size: clamp(18px, 4vw, 26px); font-weight: 560; color: var(--muted); }
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px 20px;
+      font-size: 16px;
+      font-weight: 560;
+      color: var(--muted);
+    }
+    footer a { color: inherit; text-underline-offset: 3px; }
+    footer a:hover, footer a:focus-visible { color: var(--navy); }
+    /* phones turned sideways: the scene beside the logo and words, so it all fits */
+    @media (orientation: landscape) and (max-height: 540px) {
+      main {
+        display: grid;
+        grid-template-areas: "scene logo" "scene words";
+        justify-content: center;
+        align-items: center;
+        gap: 10px 36px;
+      }
+      h1 { grid-area: logo; align-self: end; }
+      .scene {
+        grid-area: scene;
+        width: min(56vw, calc((100vh - 90px) * 1.49));
+        width: min(56vw, calc((100svh - 90px) * 1.49));
+        min-width: 0;
+      }
+      .words { grid-area: words; align-self: start; }
+      .logo { width: min(300px, 28vw); }
+      .soon { font-size: clamp(30px, 9vh, 52px); }
+      .for { font-size: clamp(15px, 4.6vh, 22px); }
+    }
+  </style>
+  <script src="art.js" defer></script>
+  <script src="drive-thru.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1><img class="logo" src="logo.svg" width="282" height="112" alt="carhop"></h1>
+    <div class="scene">
+      <svg viewBox="0 8 432 290" role="img" aria-label="Cars pull up to the carhop drive-thru window, where a sign says coming soon, and each driver waves.">
+        <image href="drive-thru.svg" width="432" height="300"/>
+        <g id="puffs"></g>
+        <g id="car"></g>
+      </svg>
+    </div>
+    <div class="words">
+      <p class="soon">coming soon</p>
+      <p class="for">for our little order takers</p>
+    </div>
+  </main>
+  <footer>
+    <a href="https://www.instagram.com/playcarhop/" aria-label="@playcarhop on Instagram">@playcarhop</a>
+    <a href="mailto:hello@playcarhop.com">hello@playcarhop.com</a>
+  </footer>
+</body>
+</html>
