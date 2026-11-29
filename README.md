@@ -5,7 +5,9 @@ Plain HTML, SVG and a little JavaScript: no build step, no analytics, no cookies
 
 ## Files
 
-- `index.html`: the page, styles inline
+- `index.html`: the coming-soon page, styles inline
+- `privacy/`, `support/`: the privacy policy and support pages the App Store listing links to,
+  styled by `site.css`
 - `drive-thru.svg`: the restaurant from outside, with bunting and a "coming soon" sign in the window
 - `drive-thru.js`: customers drive up to the window, wave and drive off, each one a new
   car and customer put together the way the app does it. With Reduce Motion it's one still frame
