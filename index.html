@@ -37,6 +37,7 @@
       --lip: #B3BCC6;    /* the lane's darker edge */
       --fold: #EADCC0;   /* a paper fold */
       --blue: #5F89C2;   /* the paper buttons' blue */
+      --blue-ink: #486C9E;  /* their darker edge (paper-blue-lip): the blue for words on paper, 5:1 */
       --gap: clamp(14px, 2.6vh, 28px);
     }
     * { box-sizing: border-box; margin: 0; }
@@ -100,6 +101,8 @@
     .finer { margin-top: 6px; font-size: 12.5px; line-height: 1.5; font-weight: 560; color: var(--muted); }
     .finer a { white-space: nowrap; }
     .finer a, .more a { color: var(--navy); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+    .more a { color: var(--blue-ink); }   /* "Sign up", back to the form, in the buttons' blue */
+    .more a:hover, .more a:focus-visible { color: var(--navy); }
     /* below the first screen: what's carhop, then the printable menu for free play (until 2026-12-01 on the menu page) */
     .more { width: 100%; max-width: 640px; text-align: left; }
     .more h2 { padding-top: 26px; border-top: 2px solid var(--fold); font-size: 22px; font-weight: 720; line-height: 1.3; }
