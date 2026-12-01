@@ -1,23 +1,30 @@
 # playcarhop.com
 
-The coming-soon page for carhop, a pretend order taking game made for children, for iPad and iPhone.
+The coming-soon site for carhop, a pretend order taking game made for children, for iPad and iPhone.
 Plain HTML, SVG and a little JavaScript: no build step, no analytics, no cookies.
 
 ## Files
 
-- `index.html`: the coming-soon page, styles inline. Under its tagline, one link to `menu/`: small
-  pictures of the menu's two sheets, a cut-paper arrow, then the words
+- `index.html`: the home page, styles inline. First the drive-thru, "coming soon" and the launch
+  sign-up on a white card, where grown-ups leave an email to hear when carhop launches and get its
+  printable drive-thru menu now (beside the drive-thru on landscape screens, under it on portrait
+  ones, so both are on the first screen). Its form posts straight to Kit (no script), which adds them
+  at once (no confirmation email), sends the welcome email with the menu and, later, the newsletter,
+  and sends people on to `menu/thanks/`. Below: "what's carhop?" (free play and store mode), the
+  skills it builds, then the printable menu's two sheets (all on `menu/` until 2026-12-01, when the
+  two pages became one)
 - `privacy/`, `support/`: the privacy policy and support pages the App Store listing links to,
   styled by `site.css`
-- `menu/`: "be first in line", where grown-ups leave an email to hear when carhop launches and get
-  its drive-thru menu now. Its form posts straight to Kit (no script), which adds them at once (no
-  confirmation email), sends the welcome email with the menu and, later, the newsletter, and sends
-  people on to `menu/thanks/`. Made by the app repo's tools/site
-  scripts: `carhop-menu.pdf` and its pictures `menu-front.png` and `menu-back.png`, with the home
-  page's small copies `menu-front-small.png` and `menu-back-small.png`, by make_menu_pdf.py
-  (`--pages`), `paper-button.svg` and `paper-button-pressed.svg` by make_paper_button.py, and the
-  page's own link preview, `og-image.png` (1200 x 630: the menu's front page up close, with "coming
-  soon to iPad and iPhone" until carhop launches), by make_menu_preview.py from the menu's pictures
+- `menu/`: since 2026-12-01 its page just sends people on to the home page's sign-up (a meta refresh,
+  no script), keeping its title and link preview, so the links already shared still work and still
+  show the menu. Beside it are the files the sign-up uses: `thanks/`, where Kit sends people after
+  they sign up, and `carhop-menu.pdf`, which the welcome email links to (keep both where they are),
+  all made by the app repo's tools/site scripts: the PDF and its pictures `menu-front.png` and
+  `menu-back.png`, with the small copies beside the form, `menu-front-small.png` and
+  `menu-back-small.png`, by make_menu_pdf.py (`--pages`), `paper-button.svg` and
+  `paper-button-pressed.svg` by make_paper_button.py, and `og-image.png`, the link preview of both
+  the home page and `menu/` (1200 x 630: the menu's front page up close, with "coming soon to iPad
+  and iPhone" until carhop launches), by make_menu_preview.py from the menu's pictures
 - `email/`: the pictures in the welcome email Kit sends when someone signs up, which Kit loads from
   here: `logo.png`, `menu.png` (the menu's two pages) and `made-with-love.png` (the footer's heart and
   butterfly, under "made with love in tennessee" at its foot). The app repo's tools/site/make_email_art.py
@@ -36,9 +43,11 @@ Plain HTML, SVG and a little JavaScript: no build step, no analytics, no cookies
   then the system font. Apple devices never fetch Nunito, and since it's served from here, no
   request goes to Google. `site.css` and the home page's own styles each have its `@font-face`
 - `heart.svg`, `butterfly.svg`: the footer's cut-paper heart and butterfly ("made with love in tennessee"),
-  and `menu-arrow.svg`, the home page's arrow to the menu (all by the app repo's tools/site/make_footer_art.py)
-- `og-image.png`: the home page's link preview (1200 x 630); the menu page has its own,
-  `menu/og-image.png`
+  and `menu-arrow.svg`, the arrow from the home page to the menu page, unused since the two became one
+  (all by the app repo's tools/site/make_footer_art.py)
+- `og-image.png`: the coming-soon link preview (1200 x 630, make_site_assets.py's), which no page uses
+  since 2026-12-01: the home page and `menu/` show `menu/og-image.png`. Kept, so earlier shares still
+  find their picture
 - `apple-touch-icon.png`, `favicon.ico`
 - `CNAME` keeps the custom domain on every deploy; `.nojekyll` serves the files as they are
 

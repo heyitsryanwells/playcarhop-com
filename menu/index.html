@@ -4,6 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>be first in line · carhop</title>
+  <!-- The sign-up moved onto the home page on 2026-12-01. This address sends people on to it, and keeps
+       its link preview, so the links already shared still show the menu. -->
+  <meta http-equiv="refresh" content="0; url=../">
+  <link rel="canonical" href="https://playcarhop.com/">
   <meta name="description" content="The carhop app is coming soon to iPad and iPhone. Leave your email for our launch announcement, and get a printable drive-thru menu now.">
   <meta name="theme-color" content="#FFF6EA">
   <meta name="color-scheme" content="light">
@@ -21,135 +25,23 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="../site.css?v=3">
   <style>
-    /* this page only: the pitch (headline, words and sign-up) and the menu's sheets, side by side on
-       wider screens; on phones the sign-up comes first, so it's on the first screen, and the sheets after */
-    :root { --fold: #EADCC0; --blue: #5F89C2; }
     main { text-align: center; }
-    .hero { display: flex; flex-direction: column; align-items: center; }
-    .pitch { width: 100%; }
-    h1 { font-size: clamp(36px, 7vw, 50px); }
-    .lede { text-align: center; text-wrap: balance; margin-top: 16px; font-size: 19px; }
-    .lede.next { margin-top: 6px; }
-    /* two sheets of the menu, the cover in front, like paper on a table */
-    .sheets { position: relative; width: min(400px, 100%); aspect-ratio: 1 / 0.86; margin: 34px auto 0; }
-    .sheets img { position: absolute; width: 60%; height: auto; border-radius: 6px; background: #fff;
-                  box-shadow: 0 0 0 1px var(--fold), 0 6px 0 var(--fold); }
-    .sheets .back { right: 0; top: 0; }
-    .sheets .front { left: 0; bottom: 6px; }
-    /* the sign-up: white paper on its fold */
-    .signup { margin: 26px auto 0; max-width: 520px; background: #fff; border-radius: 22px;
-              box-shadow: 0 7px 0 var(--fold); padding: 26px 24px 22px; text-align: left; }
-    .signup label { display: block; font-size: 17px; font-weight: 720; }
-    .signup .row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; margin-top: 10px; }
-    .signup input { flex: 1 1 220px; min-width: 0; font: inherit; font-size: 18px; color: var(--navy);
-                    padding: 13px 16px; border: 2px solid var(--fold); border-radius: 14px; background: var(--paper); }
-    .signup input:focus { outline: 3px solid var(--blue); outline-offset: 1px; border-color: var(--blue); }
-    /* the button: blue paper cut like the app's (make_paper_button.py), on its darker lip, stretched
-       between its round ends; tapped, it presses down onto its lip */
-    .signup button { flex: 1 1 auto; height: 61px; padding: 0 4px 5px; font: inherit; font-size: 19px; font-weight: 760;
-                     color: var(--paper); background: none; border: solid transparent; border-width: 0 30px;
-                     border-image: url(paper-button.svg) 0 30 fill / 0 30px stretch; cursor: pointer; }
-    .signup button:active { border-image-source: url(paper-button-pressed.svg); padding: 3px 4px 2px; }
-    .signup button:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; border-radius: 999px; }
-    .signup .fine { margin-top: 16px; font-size: 14px; line-height: 1.55; font-weight: 560; color: var(--muted); }
-    .signup .finer { margin-top: 6px; font-size: 12.5px; line-height: 1.5; font-weight: 560; color: var(--muted); }
-    .signup .finer a { color: var(--navy); }
-    /* what's carhop? The two ways to play, each on white paper on its fold, then the skills it builds */
-    .about { text-align: left; }
-    .about h3 { font-size: 19px; font-weight: 720; line-height: 1.3; }
-    .about p, .about li { text-wrap: pretty; }
-    .modes { display: grid; gap: 16px; margin-top: 18px; }
-    .mode { background: #fff; border-radius: 18px; box-shadow: 0 6px 0 var(--fold); padding: 18px 20px 16px; }
-    .mode p { margin-top: 6px; }
-    .skills { margin-top: 14px; }
-    .skills + p { margin-top: 18px; }
-    @media (min-width: 560px) {
-      .modes { grid-template-columns: 1fr 1fr; }
-      /* the skills in two columns, each column filled before the next */
-      .skills { columns: 2; column-gap: 32px; }
-      .skills li { break-inside: avoid; }
-    }
-    /* wider screens: the sheets on the left, the pitch and its sign-up on the right */
-    @media (min-width: 760px) {
-      main { max-width: 980px; }
-      .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: 48px; }
-      .sheets { grid-column: 1; grid-row: 1; width: 100%; margin: 0; }
-      .pitch { grid-column: 2; grid-row: 1; }
-      .pitch h1, .pitch .lede { text-align: left; }
-      .signup { margin: 24px 0 0; }
-      .about { max-width: 640px; margin: 0 auto; }
-    }
-    /* phones: a little tighter */
-    @media (max-width: 480px) {
-      body { gap: 24px; }
-      .lede { font-size: 17px; margin-top: 12px; }
-      .lede.next { margin-top: 4px; }
-      .sheets { width: 270px; margin-top: 30px; }
-      .signup { margin-top: 20px; padding: 20px 18px 18px; }
-    }
+    .lede { text-align: center; text-wrap: balance; }
+    .go { margin-top: 26px; font-size: 19px; font-weight: 700; }
   </style>
 </head>
 <body>
   <a class="home" href="../" aria-label="carhop home"><img class="logo" src="../logo.svg" width="282" height="112" alt="carhop"></a>
   <main>
-    <section class="hero">
-      <div class="pitch">
-        <h1>be first in line</h1>
-        <p class="lede">The carhop app is coming soon to iPad and iPhone!</p>
-        <p class="lede next">Leave your email to receive our launch announcement. We'll send you a printable drive-thru menu now, so you're ready to take your first order.</p>
-
-        <!-- Posts straight to Kit's "drive-thru menu" form (10269021), as its HTML embed does, with no script:
-             Kit adds the address, sends the welcome email with the menu, and sends them on to thanks/. -->
-        <form class="signup" action="https://app.kit.com/forms/10269021/subscriptions" method="post">
-          <label for="email">your email</label>
-          <div class="row">
-            <input id="email" name="email_address" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com">
-            <button type="submit">send me the menu</button>
-          </div>
-          <p class="fine">For grown-ups. We'll send you the menu, an announcement the day carhop becomes available, and a newsletter with future updates along the way.</p>
-          <p class="finer">We never share your email. Unsubscribe anytime. <a href="../privacy/">Privacy policy</a></p>
-        </form>
-      </div>
-
-      <div class="sheets" role="img" aria-label="The menu's two pages: the front, with the logo, how to play along, the entrees and the sides, and the back, with the drinks, desserts and holiday treats.">
-        <img class="back" src="menu-back.png" width="816" height="1056" alt="">
-        <img class="front" src="menu-front.png" width="816" height="1056" alt="">
-      </div>
-    </section>
-
-    <section class="about">
-      <h2>what's carhop?</h2>
-      <p>It's a pretend order taking game made for children, for iPad and iPhone, with two ways to play. Inspired by our own little order takers.</p>
-      <div class="modes">
-        <section class="mode">
-          <h3>free play</h3>
-          <p>You and your child take turns. One of you orders, and the other taps each food in and takes payment with the play card. Then you swap.</p>
-        </section>
-        <section class="mode">
-          <h3>store mode</h3>
-          <p>Customers drive or walk up and say their orders out loud. Your child serves each one, earns pretend coins, and spends them decorating their storefront and drive-thru.</p>
-        </section>
-      </div>
-
-      <h2>skills it builds</h2>
-      <ul class="skills">
-        <li>Communication</li>
-        <li>Listening and following directions</li>
-        <li>Manners</li>
-        <li>Attention to detail</li>
-        <li>Problem solving</li>
-        <li>Patience</li>
-        <li>Taking turns</li>
-        <li>Creativity</li>
-      </ul>
-      <p>No ads, no in-app purchases, no accounts and no tracking.</p>
-    </section>
+    <h1>be first in line</h1>
+    <p class="lede">The sign-up for our launch news and the printable drive-thru menu is on our home page now.</p>
+    <p class="go"><a href="../">go to playcarhop.com</a></p>
   </main>
   <footer>
     <nav class="links">
       <a href="https://www.instagram.com/playcarhop/" aria-label="@playcarhop on Instagram">@playcarhop</a>
       <a href="mailto:hello@playcarhop.com">hello@playcarhop.com</a>
-      <a href="./" aria-current="page">menu</a>
+      <a href="../#menu">menu</a>
       <a href="../privacy/">privacy</a>
       <a href="../support/">support</a>
     </nav>

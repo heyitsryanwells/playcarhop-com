@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>carhop · coming soon</title>
-  <meta name="description" content="taking orders soon! a pretend order taking game made for children, coming to iPad and iPhone.">
+  <meta name="description" content="taking orders soon! a pretend order taking game made for children, coming to iPad and iPhone. Get launch news and a printable drive-thru menu.">
   <meta name="theme-color" content="#FFF6EA">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
@@ -13,11 +13,11 @@
   <meta property="og:url" content="https://playcarhop.com/">
   <meta property="og:site_name" content="carhop">
   <meta property="og:title" content="carhop · coming soon">
-  <meta property="og:description" content="a pretend order taking game made for children, coming to iPad and iPhone">
-  <meta property="og:image" content="https://playcarhop.com/og-image.png">
+  <meta property="og:description" content="A pretend order taking game made for children, coming soon to iPad and iPhone. Get launch news, and a printable drive-thru menu now.">
+  <meta property="og:image" content="https://playcarhop.com/menu/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="The carhop logo beside the order taker holding up a tray, with the words coming soon.">
+  <meta property="og:image:alt" content="The front page of carhop's printable drive-thru menu, full of foods and prices, beside the words: coming soon to iPad and iPhone. Sign up for launch news and a printable drive-thru menu.">
   <meta name="twitter:card" content="summary_large_image">
   <style>
     /* Nunito, the brand's marketing face, for browsers without Apple's rounded system font (as in
@@ -35,10 +35,12 @@
       --navy: #3E4A5D;   /* the headset */
       --muted: #4B5563;  /* the app's muted ink */
       --lip: #B3BCC6;    /* the lane's darker edge */
-      --gap: clamp(16px, 3vh, 32px);
+      --fold: #EADCC0;   /* a paper fold */
+      --blue: #5F89C2;   /* the paper buttons' blue */
+      --gap: clamp(14px, 2.6vh, 28px);
     }
     * { box-sizing: border-box; margin: 0; }
-    html { background: var(--paper); }
+    html { background: var(--paper); scroll-behavior: smooth; }
     body {
       min-height: 100vh;
       min-height: 100svh;
@@ -46,28 +48,23 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: var(--gap);
-      padding: 28px 16px;
+      gap: 44px;
+      padding: 24px 16px 28px;
       color: var(--navy);
       /* SF Pro Rounded on Apple devices, like the app; Nunito everywhere else */
       font-family: ui-rounded, "SF Pro Rounded", Nunito, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      text-align: center;
       -webkit-font-smoothing: antialiased;
     }
-    main {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: var(--gap);
-    }
+    main { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 44px; }
+    /* the first screen: the logo, the drive-thru, the words and the sign-up, one above the other */
+    .first { width: 100%; display: flex; flex-direction: column; align-items: center; gap: var(--gap); text-align: center; }
     h1 { line-height: 0; }
-    .logo { width: min(300px, 72vw, 30vh); height: auto; }
+    .logo { width: min(300px, 62vw, 24vh); height: auto; }
     .scene {
-      /* as big as fits with the logo, words and footer on screen: they take about 390px and 17% of its
-         height, since the logo and the gaps grow with it (290 x 432 is the scene's shape) */
-      width: min(760px, 100%, calc((83vh - 390px) * 1.49));
-      width: min(760px, 100%, calc((83svh - 390px) * 1.49));
+      /* as big as fits with the logo, the words and the form's field and button on screen: they take
+         about 455px and 16% of its height (290 x 432 is the scene's shape) */
+      width: min(760px, 100%, calc((84vh - 455px) * 1.49));
+      width: min(760px, 100%, calc((84svh - 455px) * 1.49));
       min-width: min(100%, 300px);
       border-radius: clamp(14px, 2.6vw, 26px);
       overflow: hidden;
@@ -76,21 +73,61 @@
     }
     .scene svg { display: block; width: 100%; height: auto; }
     .soon { font-size: clamp(40px, 9vw, 68px); font-weight: 760; line-height: 1.05; letter-spacing: -0.01em; }
-    .for { margin-top: 0.45em; font-size: clamp(18px, 4vw, 26px); font-weight: 560; color: var(--muted); }
-    /* to the menu page, under the tagline: the menu's two sheets, a paper arrow (make_footer_art.py), then
-       the words, in ink like the rest, all one link */
-    .cta-row { display: inline-flex; align-items: center; gap: 4px; margin-top: 0.6em; color: var(--navy); text-decoration: none; }
-    .cta { display: inline-block; max-width: 26em; text-wrap: balance; text-align: left; font-size: clamp(17px, 3.6vw, 21px); font-weight: 700; line-height: 1.35;
-           color: var(--navy); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
-    .cta-row:hover .cta, .cta-row:focus-visible .cta { color: #2B3442; }
-    .mini { position: relative; width: 72px; height: 68px; flex: none; }
-    .mini img { position: absolute; width: 44px; height: auto; border-radius: 3px; background: #fff;
-                box-shadow: 0 0 0 1px #EADCC0, 0 2px 0 #EADCC0; }
-    .mini .back { right: 2px; top: 0; transform: rotate(5deg); }
-    .mini .front { left: 2px; bottom: 2px; transform: rotate(-4deg); }
-    .arrow { width: 52px; height: auto; flex: none; margin-top: -18px; }
-    @media (min-width: 481px) { .mini { width: 98px; height: 92px; } .mini img { width: 60px; } .arrow { width: 66px; } }
-    @media (max-width: 480px) { .cta { max-width: 11em; } }
+    .for { margin-top: 0.35em; font-size: clamp(18px, 4vw, 26px); font-weight: 560; color: var(--muted); }
+    /* the sign-up, on white paper on its fold like the menu page's had it: the menu's two sheets beside
+       its label, the field, and the button, blue paper cut like the app's (make_paper_button.py), on its
+       darker lip, pressing down onto it when tapped */
+    .signup { width: min(100%, 500px); margin: clamp(14px, 2.4vh, 24px) auto 0; text-align: left;
+              background: #fff; border-radius: 22px; box-shadow: 0 7px 0 var(--fold);
+              padding: clamp(16px, 2.4vh, 24px) clamp(16px, 4vw, 24px) clamp(12px, 2vh, 18px); }
+    .signup label { display: flex; align-items: center; gap: 8px; font-size: clamp(17px, 3.6vw, 20px); font-weight: 720; line-height: 1.3; }
+    .signup label span:last-child { text-wrap: balance; }
+    .mini { position: relative; width: 56px; height: 52px; flex: none; }
+    .mini img { position: absolute; width: 34px; height: auto; border-radius: 3px; background: #fff;
+                box-shadow: 0 0 0 1px var(--fold), 0 2px 0 var(--fold); }
+    .mini .back { right: 1px; top: 0; transform: rotate(5deg); }
+    .mini .front { left: 1px; bottom: 2px; transform: rotate(-4deg); }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+    .signup input { flex: 1 1 200px; min-width: 0; font: inherit; font-size: 18px; color: var(--navy);
+                    padding: 12px 16px; border: 2px solid var(--fold); border-radius: 14px; background: var(--paper); }
+    .signup input:focus { outline: 3px solid var(--blue); outline-offset: 1px; border-color: var(--blue); }
+    .signup button { flex: 1 1 auto; height: 58px; padding: 0 4px 5px; font: inherit; font-size: 19px; font-weight: 760;
+                     color: var(--paper); background: none; border: solid transparent; border-width: 0 30px;
+                     border-image: url(menu/paper-button.svg) 0 30 fill / 0 30px stretch; cursor: pointer; }
+    .signup button:active { border-image-source: url(menu/paper-button-pressed.svg); padding: 3px 4px 2px; }
+    .signup button:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; border-radius: 999px; }
+    .fine { margin-top: 10px; font-size: 14px; line-height: 1.5; font-weight: 560; color: var(--muted); }
+    .finer { margin-top: 6px; font-size: 12.5px; line-height: 1.5; font-weight: 560; color: var(--muted); }
+    .finer a { white-space: nowrap; }
+    .finer a, .more a { color: var(--navy); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+    /* below the first screen: what's carhop, then the printable menu for free play (until 2026-12-01 on the menu page) */
+    .more { width: 100%; max-width: 640px; text-align: left; }
+    .more h2 { padding-top: 26px; border-top: 2px solid var(--fold); font-size: 22px; font-weight: 720; line-height: 1.3; }
+    .more h2 + p { margin-top: 12px; }
+    .more p, .more li { font-size: 17px; line-height: 1.6; text-wrap: pretty; }
+    .more h3 { font-size: 19px; font-weight: 720; line-height: 1.3; }
+    .more ul { padding-left: 1.3em; }
+    .more li + li { margin-top: 8px; }
+    .more li::marker { color: #E2735A; }
+    /* two sheets of the menu, the cover in front, like paper on a table */
+    .sheets { position: relative; width: min(400px, 100%); aspect-ratio: 1 / 0.86; margin: 26px auto 0; }
+    .sheets img { position: absolute; width: 60%; height: auto; border-radius: 6px; background: #fff;
+                  box-shadow: 0 0 0 1px var(--fold), 0 6px 0 var(--fold); }
+    .sheets .back { right: 0; top: 0; }
+    .sheets .front { left: 0; bottom: 6px; }
+    /* the two ways to play, each on white paper on its fold, then the skills it builds */
+    .modes { display: grid; gap: 16px; margin-top: 18px; }
+    .mode { background: #fff; border-radius: 18px; box-shadow: 0 6px 0 var(--fold); padding: 18px 20px 16px; }
+    .mode p { margin-top: 6px; }
+    .modes + p { margin-top: 18px; }
+    .about h2 + p + .modes + p + h2 { margin-top: 34px; }
+    .skills { margin-top: 14px; }
+    @media (min-width: 560px) {
+      .modes { grid-template-columns: 1fr 1fr; }
+      /* the skills in two columns, each column filled before the next */
+      .skills { columns: 2; column-gap: 32px; }
+      .skills li { break-inside: avoid; }
+    }
     footer {
       display: flex;
       flex-direction: column;
@@ -102,37 +139,52 @@
     .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 14px; font-size: 12px; }
     .links a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 2px; }
     .links a:hover, .links a:focus-visible { color: var(--navy); }
-    .links a[aria-current] { text-decoration: none; color: var(--navy); }
     /* made with love in tennessee, with the cut-paper heart and butterfly */
     .made { display: flex; align-items: center; gap: 3px; font-size: 12px; }
     .made img { width: 1.3em; height: 1.3em; }
     /* the logo, centred at the very bottom */
     .end { display: block; line-height: 0; margin-top: 4px; }
     .end img { width: 56px; height: auto; }
-    /* phones turned sideways: the scene beside the logo and words, so it all fits */
-    @media (orientation: landscape) and (max-height: 540px) {
-      main {
+    /* landscape screens (laptops, iPads and phones turned sideways): the drive-thru beside the logo,
+       the words and the form, so the drive-thru stays big */
+    @media (orientation: landscape) and (max-height: 1000px) {
+      .first {
         display: grid;
+        grid-template-columns: auto minmax(0, 480px);
         grid-template-areas: "scene logo" "scene words";
         justify-content: center;
         align-items: center;
-        gap: 8px 28px;
+        gap: 10px clamp(24px, 4vw, 56px);
       }
       h1 { grid-area: logo; align-self: end; }
       .scene {
         grid-area: scene;
-        width: min(50vw, calc((100vh - 90px) * 1.49));
-        width: min(50vw, calc((100svh - 90px) * 1.49));
+        width: min(760px, 54vw, calc((100vh - 80px) * 1.49));
+        width: min(760px, 54vw, calc((100svh - 80px) * 1.49));
         min-width: 0;
       }
       .words { grid-area: words; align-self: start; }
-      .logo { width: min(300px, 28vw); }
-      .soon { font-size: clamp(30px, 9vh, 52px); }
-      .for { font-size: clamp(15px, 4.6vh, 22px); }
-      .cta { font-size: clamp(15px, 4.6vh, 19px); }
-      .mini { width: 72px; height: 68px; }        /* the menu's sheets and arrow at their phone size, */
-      .mini img { width: 44px; }                  /* so the words have room beside them */
-      .arrow { width: 52px; }
+      .logo { width: min(300px, 24vw, 26vh); }
+      .soon { font-size: clamp(30px, 7.4vh, 64px); }
+      .for { font-size: clamp(15px, 3.2vh, 24px); }
+    }
+    /* phones turned sideways: tighter, so the form fits beside the drive-thru */
+    @media (orientation: landscape) and (max-height: 540px) {
+      body { padding: 10px 16px; }
+      .first { gap: 4px 24px; }
+      .scene {
+        width: min(50vw, calc((100vh - 40px) * 1.49));
+        width: min(50vw, calc((100svh - 40px) * 1.49));
+      }
+      .soon { font-size: clamp(26px, 7vh, 48px); }
+      .signup { margin-top: 8px; padding: 7px 14px 8px; border-radius: 18px; box-shadow: 0 5px 0 var(--fold); }
+      .signup label { font-size: 15px; }
+      .mini { display: none; }
+      .row { margin-top: 6px; gap: 8px; }
+      .signup input { flex-basis: 165px; padding: 7px 10px; font-size: 16px; }
+      .signup button { height: 46px; font-size: 16px; border-width: 0 24px; border-image-width: 0 24px; }
+      .fine { margin-top: 5px; font-size: 11.5px; line-height: 1.4; }
+      .finer { margin-top: 3px; font-size: 10.5px; line-height: 1.4; }
     }
   </style>
   <script src="art.js?v=3" defer></script>
@@ -140,30 +192,76 @@
 </head>
 <body>
   <main>
-    <h1><img class="logo" src="logo.svg" width="282" height="112" alt="carhop"></h1>
-    <div class="scene">
-      <svg viewBox="0 8 432 290" role="img" aria-label="On a snowy evening, cars pull up to the carhop drive-thru window, where a sign says coming soon, and each driver waves.">
-        <image href="drive-thru.svg?v=3" width="432" height="300"/>
-        <g id="puffs"></g>
-        <g id="car"></g>
-        <g id="snow"></g>
-      </svg>
-    </div>
-    <div class="words">
-      <p class="soon">coming soon</p>
-      <p class="for">for our little order takers</p>
-      <a class="cta-row" href="menu/">
-        <span class="mini" aria-hidden="true"><img class="back" src="menu/menu-back-small.png" width="144" height="186" alt=""><img class="front" src="menu/menu-front-small.png" width="144" height="186" alt=""></span>
-        <img class="arrow" src="menu-arrow.svg" width="120" height="64" alt="">
-        <span class="cta">get launch news and a printable menu</span>
-      </a>
-    </div>
+    <section class="first">
+      <h1><img class="logo" src="logo.svg" width="282" height="112" alt="carhop"></h1>
+      <div class="scene">
+        <svg viewBox="0 8 432 290" role="img" aria-label="On a snowy evening, cars pull up to the carhop drive-thru window, where a sign says coming soon, and each driver waves.">
+          <image href="drive-thru.svg?v=3" width="432" height="300"/>
+          <g id="puffs"></g>
+          <g id="car"></g>
+          <g id="snow"></g>
+        </svg>
+      </div>
+      <div class="words">
+        <p class="soon">coming soon</p>
+        <p class="for">for our little order takers</p>
+
+        <!-- Posts straight to Kit's "drive-thru menu" form (10269021), as its HTML embed does, with no script:
+             Kit adds the address, sends the welcome email with the menu, and sends them on to menu/thanks/. -->
+        <form class="signup" id="signup" action="https://app.kit.com/forms/10269021/subscriptions" method="post">
+          <label for="email"><span class="mini" aria-hidden="true"><img class="back" src="menu/menu-back-small.png" width="144" height="186" alt=""><img class="front" src="menu/menu-front-small.png" width="144" height="186" alt=""></span><span>get launch news and a printable menu</span></label>
+          <div class="row">
+            <input id="email" name="email_address" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com">
+            <button type="submit">send me the menu</button>
+          </div>
+          <p class="fine">We'll send you the menu, an announcement the day carhop becomes available, and a newsletter with future updates along the way.</p>
+          <p class="finer">We never share your email. Unsubscribe anytime. <a href="privacy/">Privacy policy</a></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="more about">
+      <h2>what's carhop?</h2>
+      <p>It's a pretend order taking game made for children, for iPad and iPhone, with two ways to play. Inspired by our own little order takers.</p>
+      <div class="modes">
+        <section class="mode">
+          <h3>free play</h3>
+          <p>You and your child take turns. One of you orders, and the other taps each food in and takes payment with the play card. Then you swap.</p>
+        </section>
+        <section class="mode">
+          <h3>store mode</h3>
+          <p>Customers drive or walk up and say their orders out loud. Your child serves each one, earns pretend coins, and spends them decorating their storefront and drive-thru.</p>
+        </section>
+      </div>
+      <p>No ads, no in-app purchases, no accounts and no tracking.</p>
+
+      <h2>skills it builds</h2>
+      <ul class="skills">
+        <li>Communication</li>
+        <li>Listening and following directions</li>
+        <li>Manners</li>
+        <li>Attention to detail</li>
+        <li>Problem solving</li>
+        <li>Patience</li>
+        <li>Taking turns</li>
+        <li>Creativity</li>
+      </ul>
+    </section>
+
+    <section class="more" id="menu">
+      <h2>a printable drive-thru menu</h2>
+      <p><a href="#signup">Sign up</a>, and we'll email you a printable drive-thru menu now, so you're ready to take your first order.</p>
+      <div class="sheets" role="img" aria-label="The menu's two pages: the front, with the logo, how to play along, the entrees and the sides, and the back, with the drinks, desserts and holiday treats.">
+        <img class="back" src="menu/menu-back.png" width="816" height="1056" alt="" loading="lazy">
+        <img class="front" src="menu/menu-front.png" width="816" height="1056" alt="" loading="lazy">
+      </div>
+    </section>
   </main>
   <footer>
     <nav class="links">
       <a href="https://www.instagram.com/playcarhop/" aria-label="@playcarhop on Instagram">@playcarhop</a>
       <a href="mailto:hello@playcarhop.com">hello@playcarhop.com</a>
-      <a href="menu/">menu</a>
+      <a href="#menu">menu</a>
       <a href="privacy/">privacy</a>
       <a href="support/">support</a>
     </nav>
