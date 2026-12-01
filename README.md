@@ -8,6 +8,11 @@ Plain HTML, SVG and a little JavaScript: no build step, no analytics, no cookies
 - `index.html`: the coming-soon page, styles inline
 - `privacy/`, `support/`: the privacy policy and support pages the App Store listing links to,
   styled by `site.css`
+- `menu/`: "be first in line", where grown-ups leave an email to hear when carhop launches and get
+  its drive-thru menu now. Its form posts straight to Kit (no script), which sends the confirmation
+  email and the newsletter, and sends people on to `menu/thanks/`. Made by the app repo's tools/site
+  scripts: `carhop-menu.pdf` and its pictures `menu-front.png` and `menu-back.png` by make_menu_pdf.py
+  (`--pages`), and `paper-button.svg` and `paper-button-pressed.svg` by make_paper_button.py
 - `drive-thru.svg`: the restaurant from outside on a snowy evening, with bunting and a "coming soon" sign in the window
   (drawn by the app repo's tools/site/make_scene_data.py; its WEATHER setting picks the season)
 - `drive-thru.js`: customers drive up to the window, wave and drive off, each one a new
@@ -37,5 +42,6 @@ DNS is at Cloudflare, all **DNS only** (grey cloud):
 | A | `@` | `185.199.111.153` |
 | CNAME | `www` | `heyitsryanwells.github.io` |
 
-The domain's MX and TXT records are Cloudflare Email Routing's (for
-hello@playcarhop.com): leave them alone.
+The domain's mail is Google Workspace's (its MX records, the SPF and `google._domainkey` TXT
+records, and DMARC at `p=reject`), and Kit sends the menu's emails as playcarhop.com through three
+CNAMEs, also DNS only (`ckespa`, `cka._domainkey` and `cka2._domainkey`): leave them all alone.
