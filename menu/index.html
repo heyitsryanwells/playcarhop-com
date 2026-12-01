@@ -54,8 +54,21 @@
     .signup .fine { margin-top: 16px; font-size: 14px; line-height: 1.55; font-weight: 560; color: var(--muted); }
     .signup .finer { margin-top: 6px; font-size: 12.5px; line-height: 1.5; font-weight: 560; color: var(--muted); }
     .signup .finer a { color: var(--navy); }
-    /* what's carhop? */
+    /* what's carhop? The two ways to play, each on white paper on its fold, then the skills it builds */
     .about { text-align: left; }
+    .about h3 { font-size: 19px; font-weight: 720; line-height: 1.3; }
+    .about p, .about li { text-wrap: pretty; }
+    .modes { display: grid; gap: 16px; margin-top: 18px; }
+    .mode { background: #fff; border-radius: 18px; box-shadow: 0 6px 0 var(--fold); padding: 18px 20px 16px; }
+    .mode p { margin-top: 6px; }
+    .skills { margin-top: 14px; }
+    .skills + p { margin-top: 18px; }
+    @media (min-width: 560px) {
+      .modes { grid-template-columns: 1fr 1fr; }
+      /* the skills in two columns, each column filled before the next */
+      .skills { columns: 2; column-gap: 32px; }
+      .skills li { break-inside: avoid; }
+    }
     /* wider screens: the sheets on the left, the pitch and its sign-up on the right */
     @media (min-width: 760px) {
       main { max-width: 980px; }
@@ -106,7 +119,30 @@
 
     <section class="about">
       <h2>what's carhop?</h2>
-      <p>It's a pretend order taking game made for children, for iPad and iPhone. Children take orders, swipe a play card to pay, and serve customers who drive or walk up and say what they want out loud. No ads, no in-app purchases, no accounts and no tracking.</p>
+      <p>It's a pretend order taking game made for children, for iPad and iPhone, with two ways to play. Inspired by our own little order takers.</p>
+      <div class="modes">
+        <section class="mode">
+          <h3>free play</h3>
+          <p>You and your child take turns. One of you orders, and the other taps each food in and takes payment with the play card. Then you swap.</p>
+        </section>
+        <section class="mode">
+          <h3>store mode</h3>
+          <p>Customers drive or walk up and say their orders out loud. Your child serves each one, earns pretend coins, and spends them decorating their storefront and drive-thru.</p>
+        </section>
+      </div>
+
+      <h2>skills it builds</h2>
+      <ul class="skills">
+        <li>Communication</li>
+        <li>Listening and following directions</li>
+        <li>Manners</li>
+        <li>Attention to detail</li>
+        <li>Problem solving</li>
+        <li>Patience</li>
+        <li>Taking turns</li>
+        <li>Creativity</li>
+      </ul>
+      <p>No ads, no in-app purchases, no accounts and no tracking.</p>
     </section>
   </main>
   <footer>
