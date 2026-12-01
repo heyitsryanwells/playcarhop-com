@@ -27,6 +27,11 @@ Plain HTML, SVG and a little JavaScript: no build step, no analytics, no cookies
   snow (art.js's `snow`), flakes drift down in front of it all. With Reduce Motion it's one still frame
 - `art.js`: the app's cut-paper car and customer parts (generated, don't edit by hand)
 - `logo.svg`: the app's logo
+- `fonts/`: Nunito, the brand's marketing face (`nunito-latin.woff2`, the Latin variable font from
+  Google Fonts, every weight from 200 to 1000), with its licence, `OFL.txt`. Every page's type is SF Pro
+  Rounded where Apple's browsers have it, then Nunito (Chrome, Edge and Firefox, Windows, Android),
+  then the system font. Apple devices never fetch Nunito, and since it's served from here, no
+  request goes to Google. `site.css` and the home page's own styles each have its `@font-face`
 - `heart.svg`, `butterfly.svg`: the footer's cut-paper heart and butterfly ("made with love in tennessee"),
   and `menu-arrow.svg`, the home page's arrow to the menu (all by the app repo's tools/site/make_footer_art.py)
 - `og-image.png`: the link preview (1200 x 630)
