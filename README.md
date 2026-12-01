@@ -23,8 +23,9 @@ Plain HTML, SVG and a little JavaScript: no build step, no analytics, no cookies
   `menu-back.png`, with the small copies beside the form, `menu-front-small.png` and
   `menu-back-small.png`, by make_menu_pdf.py (`--pages`), `paper-button.svg` and
   `paper-button-pressed.svg` by make_paper_button.py, and `og-image.png`, the link preview of both
-  the home page and `menu/` (1200 x 630: the menu's front page up close, with "coming soon to iPad
-  and iPhone" until carhop launches), by make_menu_preview.py from the menu's pictures
+  the home page and `menu/` (1200 x 630: the menu's front page up close, with the app icon over
+  "coming soon to iPad and iPhone" until carhop launches), by make_menu_preview.py from the menu's
+  pictures; the pages ask for it as `og-image.png?v=2`, so bump that when the picture changes
 - `email/`: the pictures in the welcome email Kit sends when someone signs up, which Kit loads from
   here: `logo.png`, `menu.png` (the menu's two pages) and `made-with-love.png` (the footer's heart and
   butterfly, under "made with love in tennessee" at its foot). The app repo's tools/site/make_email_art.py
