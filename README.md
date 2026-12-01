@@ -5,7 +5,7 @@ Plain HTML, SVG and a little JavaScript: no build step, no analytics, no cookies
 
 ## Files
 
-- `index.html`: the coming-soon page, styles inline
+- `index.html`: the coming-soon page, styles inline, with a link under its tagline to `menu/`
 - `privacy/`, `support/`: the privacy policy and support pages the App Store listing links to,
   styled by `site.css`
 - `menu/`: "be first in line", where grown-ups leave an email to hear when carhop launches and get

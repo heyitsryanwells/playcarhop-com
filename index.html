@@ -55,8 +55,8 @@
     .logo { width: min(300px, 72vw, 30vh); height: auto; }
     .scene {
       /* as big as fits with the logo and words on screen (290 x 432 is the scene's shape) */
-      width: min(760px, 100%, calc((100vh - 410px) * 1.49));
-      width: min(760px, 100%, calc((100svh - 410px) * 1.49));
+      width: min(760px, 100%, calc((100vh - 455px) * 1.49));
+      width: min(760px, 100%, calc((100svh - 455px) * 1.49));
       min-width: min(100%, 300px);
       border-radius: clamp(14px, 2.6vw, 26px);
       overflow: hidden;
@@ -66,6 +66,10 @@
     .scene svg { display: block; width: 100%; height: auto; }
     .soon { font-size: clamp(40px, 9vw, 68px); font-weight: 760; line-height: 1.05; letter-spacing: -0.01em; }
     .for { margin-top: 0.45em; font-size: clamp(18px, 4vw, 26px); font-weight: 560; color: var(--muted); }
+    /* to the menu page: a link under the tagline, in ink like the rest of the words */
+    .cta { display: inline-block; max-width: 26em; text-wrap: balance; margin-top: 0.7em; font-size: clamp(17px, 3.6vw, 21px); font-weight: 700; line-height: 1.35;
+           color: var(--navy); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+    .cta:hover, .cta:focus-visible { color: #2B3442; }
     footer {
       display: flex;
       flex-direction: column;
@@ -104,6 +108,7 @@
       .logo { width: min(300px, 28vw); }
       .soon { font-size: clamp(30px, 9vh, 52px); }
       .for { font-size: clamp(15px, 4.6vh, 22px); }
+      .cta { font-size: clamp(15px, 4.6vh, 19px); }
     }
   </style>
   <script src="art.js?v=3" defer></script>
@@ -123,6 +128,7 @@
     <div class="words">
       <p class="soon">coming soon</p>
       <p class="for">for our little order takers</p>
+      <a class="cta" href="menu/">get launch news and the companion menu</a>
     </div>
   </main>
   <footer>
