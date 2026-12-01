@@ -20,8 +20,7 @@ Plain HTML, SVG and a little JavaScript: no build step, no analytics, no cookies
   show the menu. Beside it are the files the sign-up uses: `thanks/`, where Kit sends people after
   they sign up, and `carhop-menu.pdf`, which the welcome email links to (keep both where they are),
   all made by the app repo's tools/site scripts: the PDF and its pictures `menu-front.png` and
-  `menu-back.png`, with the small copies beside the form, `menu-front-small.png` and
-  `menu-back-small.png`, by make_menu_pdf.py (`--pages`), `paper-button.svg` and
+  `menu-back.png` by make_menu_pdf.py (`--pages`), `paper-button.svg` and
   `paper-button-pressed.svg` by make_paper_button.py, and `og-image.png`, the link preview of both
   the home page and `menu/` (1200 x 630: the menu's front page up close, with the app icon over
   "coming soon to iPad and iPhone" until carhop launches), by make_menu_preview.py from the menu's

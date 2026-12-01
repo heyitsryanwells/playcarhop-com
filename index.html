@@ -75,22 +75,17 @@
     .scene svg { display: block; width: 100%; height: auto; }
     .soon { font-size: clamp(40px, 9vw, 68px); font-weight: 760; line-height: 1.05; letter-spacing: -0.01em; }
     .for { margin-top: 0.35em; font-size: clamp(18px, 4vw, 26px); font-weight: 560; color: var(--muted); }
-    /* the sign-up, on white paper on its fold like the menu page's had it: the menu's two sheets beside
-       its label, the field, and the button, blue paper cut like the app's (make_paper_button.py), on its
-       darker lip, pressing down onto it when tapped */
-    .signup { width: min(100%, 500px); margin: clamp(14px, 2.4vh, 24px) auto 0; text-align: left;
+    /* the sign-up, on white paper on its fold like the menu page's had it, centred like the words above
+       it: its label, the field, and the button, blue paper cut like the app's (make_paper_button.py), on
+       its darker lip, pressing down onto it when tapped */
+    .signup { width: min(100%, 500px); margin: clamp(14px, 2.4vh, 24px) auto 0; text-align: center;
               background: #fff; border-radius: 22px; box-shadow: 0 7px 0 var(--fold);
               padding: clamp(16px, 2.4vh, 24px) clamp(16px, 4vw, 24px) clamp(12px, 2vh, 18px); }
-    .signup label { display: flex; align-items: center; gap: 8px; font-size: clamp(17px, 3.6vw, 20px); font-weight: 720; line-height: 1.3; }
-    .signup label span:last-child { text-wrap: balance; }
-    .mini { position: relative; width: 56px; height: 52px; flex: none; }
-    .mini img { position: absolute; width: 34px; height: auto; border-radius: 3px; background: #fff;
-                box-shadow: 0 0 0 1px var(--fold), 0 2px 0 var(--fold); }
-    .mini .back { right: 1px; top: 0; transform: rotate(5deg); }
-    .mini .front { left: 1px; bottom: 2px; transform: rotate(-4deg); }
+    .signup label { display: block; font-size: clamp(17px, 3.6vw, 20px); font-weight: 720; line-height: 1.3; text-wrap: balance; }
     .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
     .signup input { flex: 1 1 200px; min-width: 0; font: inherit; font-size: 18px; color: var(--navy);
-                    padding: 12px 16px; border: 2px solid var(--fold); border-radius: 14px; background: var(--paper); }
+                    padding: 12px 16px; border: 2px solid var(--fold); border-radius: 14px; background: var(--paper);
+                    text-align: left; }
     .signup input:focus { outline: 3px solid var(--blue); outline-offset: 1px; border-color: var(--blue); }
     .signup button { flex: 1 1 auto; height: 58px; padding: 0 4px 5px; font: inherit; font-size: 19px; font-weight: 760;
                      color: var(--paper); background: none; border: solid transparent; border-width: 0 30px;
@@ -99,10 +94,13 @@
     .signup button:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; border-radius: 999px; }
     .fine { margin-top: 10px; font-size: 14px; line-height: 1.5; font-weight: 560; color: var(--muted); }
     .finer { margin-top: 6px; font-size: 12.5px; line-height: 1.5; font-weight: 560; color: var(--muted); }
-    .finer a { white-space: nowrap; }
-    .finer a, .more a { color: var(--navy); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
-    .more a { color: var(--blue-ink); }   /* "Sign up", back to the form, in the buttons' blue */
-    .more a:hover, .more a:focus-visible { color: var(--navy); }
+    .finer a, .fine a { white-space: nowrap; }
+    .fine, .finer { text-wrap: balance; }   /* centred lines of even length, no word left alone */
+    .finer a, .fine a, .more a { color: var(--navy); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+    /* the links that jump within the page ("companion menu" down to the menu, "Sign up" back up to the
+       form), in the buttons' blue */
+    .fine a, .more a { color: var(--blue-ink); }
+    .fine a:hover, .fine a:focus-visible, .more a:hover, .more a:focus-visible { color: var(--navy); }
     /* below the first screen: what's carhop, then the printable menu for free play (until 2026-12-01 on the menu page) */
     .more { width: 100%; max-width: 640px; text-align: left; }
     .more h2 { padding-top: 26px; border-top: 2px solid var(--fold); font-size: 22px; font-weight: 720; line-height: 1.3; }
@@ -183,7 +181,6 @@
       .soon { font-size: clamp(26px, 7vh, 48px); }
       .signup { margin-top: 8px; padding: 7px 14px 8px; border-radius: 18px; box-shadow: 0 5px 0 var(--fold); }
       .signup label { font-size: 15px; }
-      .mini { display: none; }
       .row { margin-top: 6px; gap: 8px; }
       .signup input { flex-basis: 165px; padding: 7px 10px; font-size: 16px; }
       .signup button { height: 46px; font-size: 16px; border-width: 0 24px; border-image-width: 0 24px; }
@@ -213,12 +210,12 @@
         <!-- Posts straight to Kit's "drive-thru menu" form (10269021), as its HTML embed does, with no script:
              Kit adds the address, sends the welcome email with the menu, and sends them on to menu/thanks/. -->
         <form class="signup" id="signup" action="https://app.kit.com/forms/10269021/subscriptions" method="post">
-          <label for="email"><span class="mini" aria-hidden="true"><img class="back" src="menu/menu-back-small.png" width="144" height="186" alt=""><img class="front" src="menu/menu-front-small.png" width="144" height="186" alt=""></span><span>get launch news and a printable menu</span></label>
+          <label for="email">get launch news and a printable menu</label>
           <div class="row">
             <input id="email" name="email_address" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com">
-            <button type="submit">send me the menu</button>
+            <button type="submit">sign me up</button>
           </div>
-          <p class="fine">We'll send you the menu, an announcement the day carhop becomes available, and a newsletter with future updates along the way.</p>
+          <p class="fine">We'll send you the printable <a href="#menu">companion menu</a>, an announcement the day carhop becomes available, and a newsletter with future updates along the way.</p>
           <p class="finer">We never share your email. Unsubscribe anytime. <a href="privacy/">Privacy policy</a></p>
         </form>
       </div>
