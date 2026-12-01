@@ -54,9 +54,10 @@
     h1 { line-height: 0; }
     .logo { width: min(300px, 72vw, 30vh); height: auto; }
     .scene {
-      /* as big as fits with the logo and words on screen (290 x 432 is the scene's shape) */
-      width: min(760px, 100%, calc((100vh - 455px) * 1.49));
-      width: min(760px, 100%, calc((100svh - 455px) * 1.49));
+      /* as big as fits with the logo, words and footer on screen: they take about 390px and 17% of its
+         height, since the logo and the gaps grow with it (290 x 432 is the scene's shape) */
+      width: min(760px, 100%, calc((83vh - 390px) * 1.49));
+      width: min(760px, 100%, calc((83svh - 390px) * 1.49));
       min-width: min(100%, 300px);
       border-radius: clamp(14px, 2.6vw, 26px);
       overflow: hidden;
@@ -66,10 +67,20 @@
     .scene svg { display: block; width: 100%; height: auto; }
     .soon { font-size: clamp(40px, 9vw, 68px); font-weight: 760; line-height: 1.05; letter-spacing: -0.01em; }
     .for { margin-top: 0.45em; font-size: clamp(18px, 4vw, 26px); font-weight: 560; color: var(--muted); }
-    /* to the menu page: a link under the tagline, in ink like the rest of the words */
-    .cta { display: inline-block; max-width: 26em; text-wrap: balance; margin-top: 0.7em; font-size: clamp(17px, 3.6vw, 21px); font-weight: 700; line-height: 1.35;
+    /* to the menu page, under the tagline: the menu's two sheets, a paper arrow (make_footer_art.py), then
+       the words, in ink like the rest, all one link */
+    .cta-row { display: inline-flex; align-items: center; gap: 4px; margin-top: 0.6em; color: var(--navy); text-decoration: none; }
+    .cta { display: inline-block; max-width: 26em; text-wrap: balance; text-align: left; font-size: clamp(17px, 3.6vw, 21px); font-weight: 700; line-height: 1.35;
            color: var(--navy); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
-    .cta:hover, .cta:focus-visible { color: #2B3442; }
+    .cta-row:hover .cta, .cta-row:focus-visible .cta { color: #2B3442; }
+    .mini { position: relative; width: 72px; height: 68px; flex: none; }
+    .mini img { position: absolute; width: 44px; height: auto; border-radius: 3px; background: #fff;
+                box-shadow: 0 0 0 1px #EADCC0, 0 2px 0 #EADCC0; }
+    .mini .back { right: 2px; top: 0; transform: rotate(5deg); }
+    .mini .front { left: 2px; bottom: 2px; transform: rotate(-4deg); }
+    .arrow { width: 52px; height: auto; flex: none; margin-top: -18px; }
+    @media (min-width: 481px) { .mini { width: 98px; height: 92px; } .mini img { width: 60px; } .arrow { width: 66px; } }
+    @media (max-width: 480px) { .cta { max-width: 11em; } }
     footer {
       display: flex;
       flex-direction: column;
@@ -95,13 +106,13 @@
         grid-template-areas: "scene logo" "scene words";
         justify-content: center;
         align-items: center;
-        gap: 10px 36px;
+        gap: 10px 28px;
       }
       h1 { grid-area: logo; align-self: end; }
       .scene {
         grid-area: scene;
-        width: min(56vw, calc((100vh - 90px) * 1.49));
-        width: min(56vw, calc((100svh - 90px) * 1.49));
+        width: min(50vw, calc((100vh - 90px) * 1.49));
+        width: min(50vw, calc((100svh - 90px) * 1.49));
         min-width: 0;
       }
       .words { grid-area: words; align-self: start; }
@@ -109,6 +120,9 @@
       .soon { font-size: clamp(30px, 9vh, 52px); }
       .for { font-size: clamp(15px, 4.6vh, 22px); }
       .cta { font-size: clamp(15px, 4.6vh, 19px); }
+      .mini { width: 72px; height: 68px; }        /* the menu's sheets and arrow at their phone size, */
+      .mini img { width: 44px; }                  /* so the words have room beside them */
+      .arrow { width: 52px; }
     }
   </style>
   <script src="art.js?v=3" defer></script>
@@ -128,7 +142,11 @@
     <div class="words">
       <p class="soon">coming soon</p>
       <p class="for">for our little order takers</p>
-      <a class="cta" href="menu/">get launch news and the companion menu</a>
+      <a class="cta-row" href="menu/">
+        <span class="mini" aria-hidden="true"><img class="back" src="menu/menu-back-small.png" width="144" height="186" alt=""><img class="front" src="menu/menu-front-small.png" width="144" height="186" alt=""></span>
+        <img class="arrow" src="menu-arrow.svg" width="120" height="64" alt="">
+        <span class="cta">get launch news and the companion menu</span>
+      </a>
     </div>
   </main>
   <footer>

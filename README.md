@@ -5,13 +5,15 @@ Plain HTML, SVG and a little JavaScript: no build step, no analytics, no cookies
 
 ## Files
 
-- `index.html`: the coming-soon page, styles inline, with a link under its tagline to `menu/`
+- `index.html`: the coming-soon page, styles inline. Under its tagline, one link to `menu/`: small
+  pictures of the menu's two sheets, a cut-paper arrow, then the words
 - `privacy/`, `support/`: the privacy policy and support pages the App Store listing links to,
   styled by `site.css`
 - `menu/`: "be first in line", where grown-ups leave an email to hear when carhop launches and get
   its drive-thru menu now. Its form posts straight to Kit (no script), which sends the confirmation
   email and the newsletter, and sends people on to `menu/thanks/`. Made by the app repo's tools/site
-  scripts: `carhop-menu.pdf` and its pictures `menu-front.png` and `menu-back.png` by make_menu_pdf.py
+  scripts: `carhop-menu.pdf` and its pictures `menu-front.png` and `menu-back.png`, with the home
+  page's small copies `menu-front-small.png` and `menu-back-small.png`, by make_menu_pdf.py
   (`--pages`), and `paper-button.svg` and `paper-button-pressed.svg` by make_paper_button.py
 - `drive-thru.svg`: the restaurant from outside on a snowy evening, with bunting and a "coming soon" sign in the window
   (drawn by the app repo's tools/site/make_scene_data.py; its WEATHER setting picks the season)
@@ -20,7 +22,8 @@ Plain HTML, SVG and a little JavaScript: no build step, no analytics, no cookies
   snow (art.js's `snow`), flakes drift down in front of it all. With Reduce Motion it's one still frame
 - `art.js`: the app's cut-paper car and customer parts (generated, don't edit by hand)
 - `logo.svg`: the app's logo
-- `heart.svg`, `butterfly.svg`: the footer's cut-paper heart and butterfly ("made with love in tennessee")
+- `heart.svg`, `butterfly.svg`: the footer's cut-paper heart and butterfly ("made with love in tennessee"),
+  and `menu-arrow.svg`, the home page's arrow to the menu (all by the app repo's tools/site/make_footer_art.py)
 - `og-image.png`: the link preview (1200 x 630)
 - `apple-touch-icon.png`, `favicon.ico`
 - `CNAME` keeps the custom domain on every deploy; `.nojekyll` serves the files as they are
