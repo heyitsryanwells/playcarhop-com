@@ -109,6 +109,7 @@
     .more ul { padding-left: 1.3em; }
     .more li + li { margin-top: 8px; }
     .more li::marker { color: #E2735A; }
+    .more .note { margin-top: 6px; font-size: 14px; line-height: 1.5; font-weight: 560; color: var(--muted); }
     /* two sheets of the menu, the cover in front, like paper on a table */
     .sheets { position: relative; width: min(400px, 100%); aspect-ratio: 1 / 0.86; margin: 26px auto 0; }
     .sheets img { position: absolute; width: 60%; height: auto; border-radius: 6px; background: #fff;
@@ -250,7 +251,8 @@
 
     <section class="more" id="menu">
       <h2>a printable drive-thru menu</h2>
-      <p><a href="#signup">Sign up</a>, and we'll email you a printable drive-thru menu now, so you're ready to take your first order.</p>
+      <p><a href="#signup">Sign up</a>, and we'll email you a printable drive-thru menu now, so you and your child are ready to take your first order.</p>
+      <p class="note">The menu changes through the year, and we'll email you each new one.</p>
       <div class="sheets" role="img" aria-label="The menu's two pages: the front, with the logo, how to play along, the entrees and the sides, and the back, with the drinks, desserts and holiday treats.">
         <img class="back" src="menu/menu-back.png" width="816" height="1056" alt="" loading="lazy">
         <img class="front" src="menu/menu-front.png" width="816" height="1056" alt="" loading="lazy">
