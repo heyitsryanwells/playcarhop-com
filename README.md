@@ -1,6 +1,6 @@
 # playcarhop.com
 
-The coming-soon page for carhop, a pretend order taking game made for kids, for iPad and iPhone.
+The coming-soon page for carhop, a pretend order taking game made for children, for iPad and iPhone.
 Plain HTML, SVG and a little JavaScript: no build step, no analytics, no cookies.
 
 ## Files
