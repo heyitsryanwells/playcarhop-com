@@ -21,19 +21,23 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="../site.css?v=2">
   <style>
-    /* this page only: the menu's sheets, the sign-up card and its button */
+    /* this page only: the pitch (headline, words and sign-up) and the menu's sheets, side by side on
+       wider screens; on phones the sign-up comes first, so it's on the first screen, and the sheets after */
     :root { --fold: #EADCC0; --blue: #5F89C2; }
     main { text-align: center; }
-    .lede { text-align: center; text-wrap: balance; margin-top: 18px; }
+    .hero { display: flex; flex-direction: column; align-items: center; }
+    .pitch { width: 100%; }
+    h1 { font-size: clamp(36px, 7vw, 50px); }
+    .lede { text-align: center; text-wrap: balance; margin-top: 16px; font-size: 19px; }
     .lede.next { margin-top: 6px; }
     /* two sheets of the menu, the cover in front, like paper on a table */
-    .sheets { position: relative; width: min(440px, 100%); aspect-ratio: 1 / 0.86; margin: 30px auto 0; }
+    .sheets { position: relative; width: min(400px, 100%); aspect-ratio: 1 / 0.86; margin: 34px auto 0; }
     .sheets img { position: absolute; width: 60%; height: auto; border-radius: 6px; background: #fff;
                   box-shadow: 0 0 0 1px var(--fold), 0 6px 0 var(--fold); }
     .sheets .back { right: 0; top: 0; }
     .sheets .front { left: 0; bottom: 6px; }
     /* the sign-up: white paper on its fold */
-    .signup { margin: 34px auto 0; max-width: 520px; background: #fff; border-radius: 22px;
+    .signup { margin: 26px auto 0; max-width: 520px; background: #fff; border-radius: 22px;
               box-shadow: 0 7px 0 var(--fold); padding: 26px 24px 22px; text-align: left; }
     .signup label { display: block; font-size: 17px; font-weight: 720; }
     .signup .row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; margin-top: 10px; }
@@ -52,39 +56,53 @@
     .signup .finer a { color: var(--navy); }
     /* what's carhop? */
     .about { text-align: left; }
-    /* phones: a smaller picture, so the email field is on the first screen */
+    /* wider screens: the sheets on the left, the pitch and its sign-up on the right */
+    @media (min-width: 760px) {
+      main { max-width: 980px; }
+      .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: 48px; }
+      .sheets { grid-column: 1; grid-row: 1; width: 100%; margin: 0; }
+      .pitch { grid-column: 2; grid-row: 1; }
+      .pitch h1, .pitch .lede { text-align: left; }
+      .signup { margin: 24px 0 0; }
+      .about { max-width: 640px; margin: 0 auto; }
+    }
+    /* phones: a little tighter */
     @media (max-width: 480px) {
       body { gap: 24px; }
       .lede { font-size: 17px; margin-top: 12px; }
       .lede.next { margin-top: 4px; }
-      .sheets { width: 220px; margin-top: 16px; }
-      .signup { margin-top: 22px; padding: 20px 18px 18px; }
+      .sheets { width: 270px; margin-top: 30px; }
+      .signup { margin-top: 20px; padding: 20px 18px 18px; }
     }
   </style>
 </head>
 <body>
   <a class="home" href="../" aria-label="carhop home"><img class="logo" src="../logo.svg" width="282" height="112" alt="carhop"></a>
   <main>
-    <h1>be first in line</h1>
-    <p class="lede">The carhop app is coming soon to iPad and iPhone!</p>
-    <p class="lede next">Leave your email to receive our launch announcement. We'll send you the companion drive-thru menu now, so you're ready to take your first order.</p>
+    <section class="hero">
+      <div class="pitch">
+        <h1>be first in line</h1>
+        <p class="lede">The carhop app is coming soon to iPad and iPhone!</p>
+        <p class="lede next">Leave your email to receive our launch announcement. We'll send you the companion drive-thru menu now, so you're ready to take your first order.</p>
 
-    <div class="sheets" role="img" aria-label="The menu's two pages: the front, with the logo, how to play along, the entrees and the sides, and the back, with the drinks, desserts and holiday treats.">
-      <img class="back" src="menu-back.png" width="816" height="1056" alt="">
-      <img class="front" src="menu-front.png" width="816" height="1056" alt="">
-    </div>
-
-    <!-- Posts straight to Kit's "drive-thru menu" form (10269021), as its HTML embed does, with no script:
-         Kit adds the address, sends its confirmation email with the menu, and sends them on to thanks/. -->
-    <form class="signup" action="https://app.kit.com/forms/10269021/subscriptions" method="post">
-      <label for="email">your email</label>
-      <div class="row">
-        <input id="email" name="email_address" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com">
-        <button type="submit">send me the menu</button>
+        <!-- Posts straight to Kit's "drive-thru menu" form (10269021), as its HTML embed does, with no script:
+             Kit adds the address, sends its confirmation email with the menu, and sends them on to thanks/. -->
+        <form class="signup" action="https://app.kit.com/forms/10269021/subscriptions" method="post">
+          <label for="email">your email</label>
+          <div class="row">
+            <input id="email" name="email_address" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com">
+            <button type="submit">send me the menu</button>
+          </div>
+          <p class="fine">For grown-ups. We'll send you the menu, an announcement the day carhop becomes available, and a newsletter with future updates along the way.</p>
+          <p class="finer">We never share your email. Unsubscribe anytime. <a href="../privacy/">Privacy policy</a></p>
+        </form>
       </div>
-      <p class="fine">For grown-ups. We'll send you the menu, an announcement the day carhop becomes available, and a newsletter with future updates along the way. Unsubscribe anytime.</p>
-      <p class="finer">We never share your email. <a href="../privacy/">Privacy policy</a></p>
-    </form>
+
+      <div class="sheets" role="img" aria-label="The menu's two pages: the front, with the logo, how to play along, the entrees and the sides, and the back, with the drinks, desserts and holiday treats.">
+        <img class="back" src="menu-back.png" width="816" height="1056" alt="">
+        <img class="front" src="menu-front.png" width="816" height="1056" alt="">
+      </div>
+    </section>
 
     <section class="about">
       <h2>what's carhop?</h2>
