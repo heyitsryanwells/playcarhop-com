@@ -15,6 +15,9 @@ Plain HTML, SVG and a little JavaScript: no build step, no analytics, no cookies
   scripts: `carhop-menu.pdf` and its pictures `menu-front.png` and `menu-back.png`, with the home
   page's small copies `menu-front-small.png` and `menu-back-small.png`, by make_menu_pdf.py
   (`--pages`), and `paper-button.svg` and `paper-button-pressed.svg` by make_paper_button.py
+- `email/`: the pictures in the welcome email Kit sends after someone confirms, which Kit loads from
+  here: `logo.png` and `menu.png`, the menu's two pages (the app repo's tools/site/make_email_art.py,
+  from `logo.svg` and the menu's pictures; re-run it when either changes)
 - `drive-thru.svg`: the restaurant from outside on a snowy evening, with bunting and a "coming soon" sign in the window
   (drawn by the app repo's tools/site/make_scene_data.py; its WEATHER setting picks the season)
 - `drive-thru.js`: customers drive up to the window, wave and drive off, each one a new
