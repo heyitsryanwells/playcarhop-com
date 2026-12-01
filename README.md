@@ -10,12 +10,13 @@ Plain HTML, SVG and a little JavaScript: no build step, no analytics, no cookies
 - `privacy/`, `support/`: the privacy policy and support pages the App Store listing links to,
   styled by `site.css`
 - `menu/`: "be first in line", where grown-ups leave an email to hear when carhop launches and get
-  its drive-thru menu now. Its form posts straight to Kit (no script), which sends the confirmation
-  email and the newsletter, and sends people on to `menu/thanks/`. Made by the app repo's tools/site
+  its drive-thru menu now. Its form posts straight to Kit (no script), which adds them at once (no
+  confirmation email), sends the welcome email with the menu and, later, the newsletter, and sends
+  people on to `menu/thanks/`. Made by the app repo's tools/site
   scripts: `carhop-menu.pdf` and its pictures `menu-front.png` and `menu-back.png`, with the home
   page's small copies `menu-front-small.png` and `menu-back-small.png`, by make_menu_pdf.py
   (`--pages`), and `paper-button.svg` and `paper-button-pressed.svg` by make_paper_button.py
-- `email/`: the pictures in the welcome email Kit sends after someone confirms, which Kit loads from
+- `email/`: the pictures in the welcome email Kit sends when someone signs up, which Kit loads from
   here: `logo.png`, `menu.png` (the menu's two pages) and `made-with-love.png` (the footer's heart and
   butterfly, under "made with love in tennessee" at its foot). The app repo's tools/site/make_email_art.py
   draws them from `logo.svg`, `heart.svg`, `butterfly.svg` and the menu's pictures; re-run it when
