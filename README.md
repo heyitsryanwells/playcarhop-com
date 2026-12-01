@@ -16,8 +16,10 @@ Plain HTML, SVG and a little JavaScript: no build step, no analytics, no cookies
   page's small copies `menu-front-small.png` and `menu-back-small.png`, by make_menu_pdf.py
   (`--pages`), and `paper-button.svg` and `paper-button-pressed.svg` by make_paper_button.py
 - `email/`: the pictures in the welcome email Kit sends after someone confirms, which Kit loads from
-  here: `logo.png` and `menu.png`, the menu's two pages (the app repo's tools/site/make_email_art.py,
-  from `logo.svg` and the menu's pictures; re-run it when either changes)
+  here: `logo.png`, `menu.png` (the menu's two pages) and `made-with-love.png` (the footer's heart and
+  butterfly, under "made with love in tennessee" at its foot). The app repo's tools/site/make_email_art.py
+  draws them from `logo.svg`, `heart.svg`, `butterfly.svg` and the menu's pictures; re-run it when
+  any of those change
 - `drive-thru.svg`: the restaurant from outside on a snowy evening, with bunting and a "coming soon" sign in the window
   (drawn by the app repo's tools/site/make_scene_data.py; its WEATHER setting picks the season)
 - `drive-thru.js`: customers drive up to the window, wave and drive off, each one a new
