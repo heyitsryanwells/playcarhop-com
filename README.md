@@ -15,7 +15,9 @@ Plain HTML, SVG and a little JavaScript: no build step, no analytics, no cookies
   people on to `menu/thanks/`. Made by the app repo's tools/site
   scripts: `carhop-menu.pdf` and its pictures `menu-front.png` and `menu-back.png`, with the home
   page's small copies `menu-front-small.png` and `menu-back-small.png`, by make_menu_pdf.py
-  (`--pages`), and `paper-button.svg` and `paper-button-pressed.svg` by make_paper_button.py
+  (`--pages`), `paper-button.svg` and `paper-button-pressed.svg` by make_paper_button.py, and the
+  page's own link preview, `og-image.png` (1200 x 630: the menu's front page up close, with "coming
+  soon to iPad and iPhone" until carhop launches), by make_menu_preview.py from the menu's pictures
 - `email/`: the pictures in the welcome email Kit sends when someone signs up, which Kit loads from
   here: `logo.png`, `menu.png` (the menu's two pages) and `made-with-love.png` (the footer's heart and
   butterfly, under "made with love in tennessee" at its foot). The app repo's tools/site/make_email_art.py
@@ -35,7 +37,8 @@ Plain HTML, SVG and a little JavaScript: no build step, no analytics, no cookies
   request goes to Google. `site.css` and the home page's own styles each have its `@font-face`
 - `heart.svg`, `butterfly.svg`: the footer's cut-paper heart and butterfly ("made with love in tennessee"),
   and `menu-arrow.svg`, the home page's arrow to the menu (all by the app repo's tools/site/make_footer_art.py)
-- `og-image.png`: the link preview (1200 x 630)
+- `og-image.png`: the home page's link preview (1200 x 630); the menu page has its own,
+  `menu/og-image.png`
 - `apple-touch-icon.png`, `favicon.ico`
 - `CNAME` keeps the custom domain on every deploy; `.nojekyll` serves the files as they are
 
