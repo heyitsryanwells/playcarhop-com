@@ -1,7 +1,10 @@
 # playcarhop.com
 
 The coming-soon site for carhop, a pretend order taking game made for children, for iPad and iPhone.
-Plain HTML, SVG and a little JavaScript: no build step, no analytics, no cookies.
+Plain HTML, SVG and a little JavaScript: no build step and no cookies. Visits are counted by
+Cloudflare Web Analytics (cookieless; its snippet ends every page, and the privacy page says so),
+in Cloudflare's dashboard under Web Analytics › playcarhop.com, set to "Enable with JS Snippet
+installation", since the site's traffic goes straight to GitHub Pages rather than through Cloudflare.
 
 ## Files
 
