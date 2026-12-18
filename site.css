@@ -66,8 +66,8 @@ strong { font-weight: 720; }
 .paper-button:active { border-image-source: url(menu/paper-button-pressed.svg); padding: 3px 2px 1px; }
 .paper-button:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; border-radius: 999px; }
 .paper-button.big { height: 58px; font-size: 19px; border-width: 0 30px; border-image-width: 0 30px; padding-bottom: 5px; }
-/* phones: the logo and the button on one line, the pages on the next */
-@media (max-width: 640px) {
+/* phones and narrow windows: the logo and the button on one line, the pages on the next */
+@media (max-width: 760px) {
   .top { gap: 4px 12px; }
   .nav { order: 3; width: 100%; justify-content: space-between; font-size: 15.5px; gap: 4px 10px; }
   .top .paper-button { height: 40px; font-size: 15px; border-width: 0 18px; border-image-width: 0 18px; }
