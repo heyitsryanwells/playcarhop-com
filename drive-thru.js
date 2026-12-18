@@ -225,11 +225,15 @@
   }
 
   // --- Falling snow, when the scene's weather has it ----------------------------------------
-  // A few flakes, slow and swaying gently, wrapping from the bottom back to the top.
+  // A few flakes, slow and swaying gently, wrapping from the bottom back to the top. They fall over the
+  // scene, or over the band the page asks for with data-top and data-height on #snow (the home page's
+  // iPad shows a little more sky than the scene), as many to the unit as over the scene.
   const snowG = document.getElementById("snow");
   const S = snowG && A.snow;
-  const [SW, SH] = A.scene.size;
-  const flakes = S ? Array.from({ length: S.flakes }, () => ({
+  const SW = A.scene.size[0];
+  const TOP = snowG ? Number(snowG.dataset.top || 0) : 0;
+  const SH = snowG ? Number(snowG.dataset.height || A.scene.size[1]) : A.scene.size[1];
+  const flakes = S ? Array.from({ length: Math.round(S.flakes * SH / A.scene.size[1]) }, () => ({
     x: Math.random() * SW, y: Math.random() * SH,
     speed: lerp(S.speed[0], S.speed[1], Math.random()),                 // scene units a second
     sway: lerp(2, 5, Math.random()), period: lerp(3, 6, Math.random()), phase: Math.random() * 2 * Math.PI,
@@ -241,7 +245,7 @@
   function renderSnow(time) {
     flakes.forEach((f, i) => {
       const span = SH + 2 * f.r;                               // from just above the top to just below the bottom
-      const y = (f.y + f.speed * time) % span - f.r;
+      const y = TOP + (f.y + f.speed * time) % span - f.r;
       const x = f.x + f.sway * Math.sin(2 * Math.PI * time / f.period + f.phase);
       flakeEls[i].setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
     });

@@ -3,268 +3,245 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>carhop · coming soon</title>
-  <meta name="description" content="taking orders soon! a pretend order taking game made for children, coming to iPad and iPhone. Get launch news and a printable drive-thru menu.">
+  <title>carhop · a pretend drive-thru game for children</title>
+  <meta name="description" content="A pretend drive-thru game made for children, now on the App Store for iPad and iPhone. No subscription, no ads, no in-app purchases and no accounts.">
   <meta name="theme-color" content="#FFF6EA">
   <meta name="color-scheme" content="light">
+  <!-- Safari's Smart App Banner: on iPhone and iPad, a bar at the top with carhop's icon and a View button -->
+  <meta name="apple-itunes-app" content="app-id=6841743183">
+  <link rel="canonical" href="https://playcarhop.com/">
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="carhop updates" href="https://playcarhop.com/updates/feed.xml">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://playcarhop.com/">
   <meta property="og:site_name" content="carhop">
-  <meta property="og:title" content="carhop · coming soon">
-  <meta property="og:description" content="A pretend order taking game made for children, coming soon to iPad and iPhone. Get launch news, and a printable drive-thru menu now.">
-  <meta property="og:image" content="https://playcarhop.com/menu/og-image.png?v=3">
+  <meta property="og:title" content="carhop · now open">
+  <meta property="og:description" content="A pretend drive-thru game made for children, now on the App Store for iPad and iPhone. No subscription, no ads, no in-app purchases and no accounts.">
+  <meta property="og:image" content="https://playcarhop.com/og-image.png?v=4">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="The front page of carhop's printable drive-thru menu, full of foods and prices, beside the app icon and the words: coming soon to iPad and iPhone. Sign up for launch news and a printable drive-thru menu.">
+  <meta property="og:image:alt" content="carhop on an iPad, its drive-thru with a Grand Opening banner and a sign that says now open, an iPhone with a customer's order, and the order taker holding up her tray, beside the words now open, on the App Store for iPad and iPhone.">
   <meta name="twitter:card" content="summary_large_image">
-  <style>
-    /* Nunito, the brand's marketing face, for browsers without Apple's rounded system font (as in
-       site.css): after SF Pro Rounded in the stack, so Apple devices never fetch it, and served from here */
-    @font-face {
-      font-family: "Nunito";
-      font-style: normal;
-      font-weight: 200 1000;
-      font-display: swap;
-      src: url("fonts/nunito-latin.woff2") format("woff2");
-      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-    }
-    :root {
-      --paper: #FFF6EA;  /* the app's paper cream */
-      --navy: #3E4A5D;   /* the headset */
-      --muted: #4B5563;  /* the app's muted ink */
-      --lip: #B3BCC6;    /* the lane's darker edge */
-      --fold: #EADCC0;   /* a paper fold */
-      --blue: #5F89C2;   /* the paper buttons' blue */
-      --blue-ink: #486C9E;  /* their darker edge (paper-blue-lip): the blue for words on paper, 5:1 */
-      --gap: clamp(14px, 2.6vh, 28px);
-    }
-    * { box-sizing: border-box; margin: 0; }
-    html { background: var(--paper); scroll-behavior: smooth; }
-    body {
-      min-height: 100vh;
-      min-height: 100svh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 44px;
-      padding: 24px 16px 28px;
-      color: var(--navy);
-      /* SF Pro Rounded on Apple devices, like the app; Nunito everywhere else */
-      font-family: ui-rounded, "SF Pro Rounded", Nunito, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-    main { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 44px; }
-    /* the first screen: the logo, the drive-thru, the words and the sign-up, one above the other */
-    .first { width: 100%; display: flex; flex-direction: column; align-items: center; gap: var(--gap); text-align: center; }
-    h1 { line-height: 0; }
-    .logo { width: min(300px, 62vw, 24vh); height: auto; }
-    .scene {
-      /* as big as fits with the logo, the words and the form's field and button on screen: they take
-         about 455px and 16% of its height (290 x 432 is the scene's shape) */
-      width: min(760px, 100%, calc((84vh - 455px) * 1.49));
-      width: min(760px, 100%, calc((84svh - 455px) * 1.49));
-      min-width: min(100%, 300px);
-      border-radius: clamp(14px, 2.6vw, 26px);
-      overflow: hidden;
-      background: #8DB3E3;   /* the scene's evening sky, while it loads */
-      box-shadow: 0 clamp(5px, 1vh, 9px) 0 var(--lip);  /* a paper lip, like the app's buttons */
-    }
-    .scene svg { display: block; width: 100%; height: auto; }
-    .soon { font-size: clamp(40px, 9vw, 68px); font-weight: 760; line-height: 1.05; letter-spacing: -0.01em; }
-    .for { margin-top: 0.35em; font-size: clamp(18px, 4vw, 26px); font-weight: 560; color: var(--muted); }
-    /* the sign-up, on white paper on its fold like the menu page's had it, centred like the words above
-       it: its label, the field, and the button, blue paper cut like the app's (make_paper_button.py), on
-       its darker lip, pressing down onto it when tapped */
-    .signup { width: min(100%, 500px); margin: clamp(14px, 2.4vh, 24px) auto 0; text-align: center;
-              background: #fff; border-radius: 22px; box-shadow: 0 7px 0 var(--fold);
-              padding: clamp(16px, 2.4vh, 24px) clamp(16px, 4vw, 24px) clamp(12px, 2vh, 18px); }
-    .signup label { display: block; font-size: clamp(17px, 3.6vw, 20px); font-weight: 720; line-height: 1.3; text-wrap: balance; }
-    .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
-    .signup input { flex: 1 1 200px; min-width: 0; font: inherit; font-size: 18px; color: var(--navy);
-                    padding: 12px 16px; border: 2px solid var(--fold); border-radius: 14px; background: var(--paper);
-                    text-align: left; }
-    .signup input:focus { outline: 3px solid var(--blue); outline-offset: 1px; border-color: var(--blue); }
-    .signup button { flex: 1 1 auto; height: 58px; padding: 0 4px 5px; font: inherit; font-size: 19px; font-weight: 760;
-                     color: var(--paper); background: none; border: solid transparent; border-width: 0 30px;
-                     border-image: url(menu/paper-button.svg) 0 30 fill / 0 30px stretch; cursor: pointer; }
-    .signup button:active { border-image-source: url(menu/paper-button-pressed.svg); padding: 3px 4px 2px; }
-    .signup button:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; border-radius: 999px; }
-    .fine { margin-top: 10px; font-size: 14px; line-height: 1.5; font-weight: 560; color: var(--muted); }
-    .finer { margin-top: 6px; font-size: 12.5px; line-height: 1.5; font-weight: 560; color: var(--muted); }
-    .finer a, .fine a { white-space: nowrap; }
-    .fine, .finer { text-wrap: balance; }   /* centred lines of even length, no word left alone */
-    .finer a, .fine a, .more a { color: var(--navy); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
-    /* the links that jump within the page ("companion menu" down to the menu, "Sign up" back up to the
-       form), in the buttons' blue */
-    .fine a, .more a { color: var(--blue-ink); }
-    .fine a:hover, .fine a:focus-visible, .more a:hover, .more a:focus-visible { color: var(--navy); }
-    /* below the first screen: what's carhop, then the printable menu for free play (until 2026-12-01 on the menu page) */
-    .more { width: 100%; max-width: 640px; text-align: left; }
-    .more h2 { padding-top: 26px; border-top: 2px solid var(--fold); font-size: 22px; font-weight: 720; line-height: 1.3; }
-    .more h2 + p { margin-top: 12px; }
-    .more p, .more li { font-size: 17px; line-height: 1.6; text-wrap: pretty; }
-    .more h3 { font-size: 19px; font-weight: 720; line-height: 1.3; }
-    .more ul { padding-left: 1.3em; }
-    .more li + li { margin-top: 8px; }
-    .more li::marker { color: #E2735A; }
-    .more .note { margin-top: 6px; font-size: 14px; line-height: 1.5; font-weight: 560; color: var(--muted); }
-    /* two sheets of the menu, the cover in front, like paper on a table */
-    .sheets { position: relative; width: min(400px, 100%); aspect-ratio: 1 / 0.86; margin: 26px auto 0; }
-    .sheets img { position: absolute; width: 60%; height: auto; border-radius: 6px; background: #fff;
-                  box-shadow: 0 0 0 1px var(--fold), 0 6px 0 var(--fold); }
-    .sheets .back { right: 0; top: 0; }
-    .sheets .front { left: 0; bottom: 6px; }
-    /* the two ways to play, each on white paper on its fold, then the skills it builds */
-    .modes { display: grid; gap: 16px; margin-top: 18px; }
-    .mode { background: #fff; border-radius: 18px; box-shadow: 0 6px 0 var(--fold); padding: 18px 20px 16px; }
-    .mode p { margin-top: 6px; }
-    .modes + p { margin-top: 18px; }
-    .about h2 + p + .modes + p + h2 { margin-top: 34px; }
-    .skills { margin-top: 14px; }
-    @media (min-width: 560px) {
-      .modes { grid-template-columns: 1fr 1fr; }
-      /* the skills in two columns, each column filled before the next */
-      .skills { columns: 2; column-gap: 32px; }
-      .skills li { break-inside: avoid; }
-    }
-    footer {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      font-weight: 560;
-      color: var(--muted);
-    }
-    .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 14px; font-size: 12px; }
-    .links a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 2px; }
-    .links a:hover, .links a:focus-visible { color: var(--navy); }
-    /* made with love in tennessee, with the cut-paper heart and butterfly */
-    .made { display: flex; align-items: center; gap: 3px; font-size: 12px; }
-    .made img { width: 1.3em; height: 1.3em; }
-    /* the logo, centred at the very bottom */
-    .end { display: block; line-height: 0; margin-top: 4px; }
-    .end img { width: 56px; height: auto; }
-    /* landscape screens (laptops, iPads and phones turned sideways): the drive-thru beside the logo,
-       the words and the form, so the drive-thru stays big */
-    @media (orientation: landscape) and (max-height: 1000px) {
-      .first {
-        display: grid;
-        grid-template-columns: auto minmax(0, 480px);
-        grid-template-areas: "scene logo" "scene words";
-        justify-content: center;
-        align-items: center;
-        gap: 10px clamp(24px, 4vw, 56px);
-      }
-      h1 { grid-area: logo; align-self: end; }
-      .scene {
-        grid-area: scene;
-        width: min(760px, 54vw, calc((100vh - 80px) * 1.49));
-        width: min(760px, 54vw, calc((100svh - 80px) * 1.49));
-        min-width: 0;
-      }
-      .words { grid-area: words; align-self: start; }
-      .logo { width: min(300px, 24vw, 26vh); }
-      .soon { font-size: clamp(30px, 7.4vh, 64px); }
-      .for { font-size: clamp(15px, 3.2vh, 24px); }
-    }
-    /* phones turned sideways: tighter, so the form fits beside the drive-thru */
-    @media (orientation: landscape) and (max-height: 540px) {
-      body { padding: 10px 16px; }
-      .first { gap: 4px 24px; }
-      .scene {
-        width: min(50vw, calc((100vh - 40px) * 1.49));
-        width: min(50vw, calc((100svh - 40px) * 1.49));
-      }
-      .soon { font-size: clamp(26px, 7vh, 48px); }
-      .signup { margin-top: 8px; padding: 7px 14px 8px; border-radius: 18px; box-shadow: 0 5px 0 var(--fold); }
-      .signup label { font-size: 15px; }
-      .row { margin-top: 6px; gap: 8px; }
-      .signup input { flex-basis: 165px; padding: 7px 10px; font-size: 16px; }
-      .signup button { height: 46px; font-size: 16px; border-width: 0 24px; border-image-width: 0 24px; }
-      .fine { margin-top: 5px; font-size: 11.5px; line-height: 1.4; }
-      .finer { margin-top: 3px; font-size: 10.5px; line-height: 1.4; }
-    }
-  </style>
-  <script src="art.js?v=3" defer></script>
-  <script src="drive-thru.js?v=2" defer></script>
+  <link rel="stylesheet" href="site.css?v=4">
+  <script src="art.js?v=4" defer></script>
+  <script src="drive-thru.js?v=3" defer></script>
 </head>
 <body>
-  <main>
-    <section class="first">
-      <h1><img class="logo" src="logo.svg" width="282" height="112" alt="carhop"></h1>
-      <div class="scene">
-        <svg viewBox="0 8 432 290" role="img" aria-label="On a snowy evening, cars pull up to the carhop drive-thru window, where a sign says coming soon, and each driver waves.">
-          <image href="drive-thru.svg?v=3" width="432" height="300"/>
-          <g id="puffs"></g>
-          <g id="car"></g>
-          <g id="snow"></g>
-        </svg>
+  <header class="top">
+    <a class="brand" href="./" aria-label="carhop home"><img src="logo.svg" width="282" height="112" alt="carhop"></a>
+    <nav class="nav" aria-label="pages">
+      <a href="about/">about</a>
+      <a href="updates/">updates</a>
+      <a href="support/">support</a>
+      <a href="contact/">contact</a>
+    </nav>
+    <a class="paper-button" href="https://apps.apple.com/us/app/carhop-pretend-drive-thru/id6841743183">get carhop</a>
+  </header>
+  <main class="home">
+    <section class="hero">
+      <div class="devices" role="img" aria-label="carhop on an iPad, where cars pull up to the drive-thru on a snowy evening under a Grand Opening banner and a sign that says now open, and on an iPhone, where a customer's order waits beside the menu, with the order taker standing beside them holding up her tray.">
+        <div class="pad"><div class="screen">
+          <svg viewBox="0 -16 432 324" preserveAspectRatio="xMidYMid slice">
+            <image href="drive-thru-wide.svg?v=1" x="-90" y="-30" width="612" height="360"/>
+            <g id="puffs"></g>
+            <g id="car"></g>
+            <g id="snow" data-top="-16" data-height="324"></g>
+          </svg>
+        </div></div>
+        <div class="phone"><img src="pictures/iphone-order.jpg" width="1100" height="506" alt=""></div>
+        <img class="taker" src="art/order-taker.svg" width="110" height="160" alt="">
       </div>
       <div class="words">
-        <p class="soon">coming soon</p>
-        <p class="for">for our little order takers</p>
-
-        <!-- Posts straight to Kit's "drive-thru menu" form (10269021), as its HTML embed does, with no script:
-             Kit adds the address, sends the welcome email with the menu, and sends them on to menu/thanks/. -->
-        <form class="signup" id="signup" action="https://app.kit.com/forms/10269021/subscriptions" method="post">
-          <label for="email">get launch news and a printable menu</label>
-          <div class="row">
-            <input id="email" name="email_address" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com">
-            <button type="submit">sign me up</button>
-          </div>
-          <p class="fine">We'll send you the printable <a href="#menu">companion menu</a>, an announcement the day carhop becomes available, and a newsletter with future updates along the way.</p>
-          <p class="finer">We never share your email. Unsubscribe anytime. <a href="privacy/">Privacy policy</a></p>
-        </form>
+        <h1>now open!</h1>
+        <p class="lede">carhop, the pretend drive‑thru game for children, is on the App Store for iPad and iPhone.</p>
+        <a class="badge placeholder" href="https://apps.apple.com/us/app/carhop-pretend-drive-thru/id6841743183" aria-label="Download carhop on the App Store">Apple's App Store badge</a>
+        <p class="promise-line">No subscription, no ads, no in‑app purchases and no accounts.</p>
       </div>
     </section>
 
-    <section class="more about">
-      <h2>what's carhop?</h2>
-      <p>It's a pretend order taking game made for children, for iPad and iPhone, with two ways to play. Inspired by our own little order takers.</p>
-      <div class="modes">
-        <section class="mode">
+    <section class="band" aria-labelledby="promises">
+      <h2 id="promises" class="hidden">what you can count on</h2>
+      <div class="promises">
+        <div class="promise paper">
+          <img src="art/finish-day.svg" width="100" height="100" alt="">
+          <h3>calm by design</h3>
+          <p>Soft colours, a gentle pace and nothing that flashes. With Reduce Motion on, its animations hold still.</p>
+        </div>
+        <div class="promise paper">
+          <img src="art/narration-on.svg" width="100" height="100" alt="">
+          <h3>no reading needed</h3>
+          <p>Customers say their orders out loud, and each food is named as it's tapped.</p>
+        </div>
+        <div class="promise paper">
+          <img src="art/coin.svg" width="100" height="100" alt="">
+          <h3>pretend coins only</h3>
+          <p>Every coin is earned by serving customers. Nothing in the app is sold for real money.</p>
+        </div>
+        <div class="promise paper">
+          <img src="art/home.svg" width="100" height="100" alt="">
+          <h3>plays anywhere</h3>
+          <p>It works offline, even in the car. No internet, no accounts and nothing to sign up for.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="ways">
+      <h2 id="ways">two ways to play</h2>
+      <p class="intro">Take turns at the window with your child, or open the restaurant and let the customers come to them.</p>
+      <div class="feature">
+        <div class="ipad"><img src="pictures/ipad-free-play.jpg" width="1200" height="900" alt="Free play on an iPad: the menu's entrees on the left, and an order of a smashburger, fries, a lemonade and a strawberry shake on the right, with Take Payment under it." loading="lazy"></div>
+        <div class="words">
           <h3>free play</h3>
-          <p>You and your child take turns. One of you orders, and the other taps each food in and takes payment with the play card. Then you swap.</p>
-        </section>
-        <section class="mode">
-          <h3>store mode</h3>
-          <p>Customers drive or walk up and say their orders out loud. Your child serves each one, earns pretend coins, and spends them decorating their storefront and drive-thru.</p>
-        </section>
+          <p>You and your child take turns. One of you orders, and the other taps each food in and takes the payment with the play card. Then you swap.</p>
+          <p>Print our <a href="menu/">drive‑thru menu</a>, and the customer has something to order from.</p>
+        </div>
       </div>
-      <p>No ads, no in-app purchases, no accounts and no tracking.<br>Works offline, so play anywhere.</p>
-
-      <h2>skills it builds</h2>
-      <ul class="skills">
-        <li>Communication</li>
-        <li>Listening and following directions</li>
-        <li>Manners</li>
-        <li>Attention to detail</li>
-        <li>Problem solving</li>
-        <li>Patience</li>
-        <li>Taking turns</li>
-        <li>Creativity</li>
-      </ul>
+      <div class="feature flip">
+        <div class="ipad"><img src="pictures/ipad-thanks.jpg" width="1200" height="900" alt="We're Open! on an iPad: a customer waves bye from her car at the snowy drive-thru, decorated with holiday lights, a wreath, a snowman and Santa's sleigh, after earning four pretend coins." loading="lazy"></div>
+        <div class="words">
+          <h3>we're open!</h3>
+          <p>Customers drive up or walk in and say their orders out loud. Your child finds each food, takes the payment, and earns pretend coins, with a tip for being quick.</p>
+          <p>Three to six customers come each day. Then the restaurant closes up for the night and prints the day's receipt.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="ipad"><img src="pictures/ipad-decorate.jpg" width="1200" height="900" alt="Decorating the outside of the restaurant on an iPad: a wreath, a snowman, a reindeer and Santa's sleigh put out around the drive-thru, with the things bought in the Store down the side." loading="lazy"></div>
+        <div class="words">
+          <h3>save up, then decorate</h3>
+          <p>The coins buy things for the restaurant in the Store: pets, lights, pictures, menu boards and more, over 40 in all.</p>
+          <p>Your child puts them out anywhere, inside and out, and the customers see them as they come and go.</p>
+        </div>
+      </div>
     </section>
 
-    <section class="more" id="menu">
-      <h2>a printable drive-thru menu</h2>
-      <p><a href="#signup">Sign up</a>, and we'll email you a printable drive-thru menu now, so you and your child are ready to take your first order.</p>
-      <p class="note">The menu changes through the year, and we'll email you each new one.</p>
-      <div class="sheets" role="img" aria-label="The menu's two pages: the front, with the logo, how to play along, the entrees and the sides, and the back, with the drinks, desserts and holiday treats.">
-        <img class="back" src="menu/menu-back.png" width="816" height="1056" alt="" loading="lazy">
-        <img class="front" src="menu/menu-front.png" width="816" height="1056" alt="" loading="lazy">
+    <section class="band" aria-labelledby="peek">
+      <h2 id="peek">a peek inside</h2>
+      <p class="intro">Everything is cut paper. Every customer and car is different, put together from paper parts in hundreds of thousands of ways.</p>
+      <div class="peek">
+        <div>
+          <h3>39 foods to serve</h3>
+          <p class="note">From smashburgers to sundaes, and seven more for the holidays.</p>
+        <ul class="tiles">
+          <li><img src="art/food/burger.svg" width="100" height="100" alt="Smashburger" loading="lazy"></li>
+          <li><img src="art/food/fries.svg" width="100" height="100" alt="Fries" loading="lazy"></li>
+          <li><img src="art/food/shake-strawberry.svg" width="100" height="100" alt="Strawberry Shake" loading="lazy"></li>
+          <li><img src="art/food/nuggets.svg" width="100" height="100" alt="Chicken Nuggets" loading="lazy"></li>
+          <li><img src="art/food/pizza.svg" width="100" height="100" alt="Pepperoni Pizza" loading="lazy"></li>
+          <li><img src="art/food/onion-rings.svg" width="100" height="100" alt="Onion Rings" loading="lazy"></li>
+          <li><img src="art/food/soda.svg" width="100" height="100" alt="Soda" loading="lazy"></li>
+          <li><img src="art/food/taco.svg" width="100" height="100" alt="Taco" loading="lazy"></li>
+          <li><img src="art/food/icecream.svg" width="100" height="100" alt="Ice Cream Cone" loading="lazy"></li>
+          <li><img src="art/food/hotdog.svg" width="100" height="100" alt="Hot Dog" loading="lazy"></li>
+          <li><img src="art/food/lemonade.svg" width="100" height="100" alt="Lemonade" loading="lazy"></li>
+          <li><img src="art/food/cupcake.svg" width="100" height="100" alt="Cupcake" loading="lazy"></li>
+          <li><img src="art/food/chicken-sandwich.svg" width="100" height="100" alt="Chicken Sandwich" loading="lazy"></li>
+          <li><img src="art/food/tater-tots.svg" width="100" height="100" alt="Tater Tots" loading="lazy"></li>
+          <li><img src="art/food/slushie.svg" width="100" height="100" alt="Slushie" loading="lazy"></li>
+          <li><img src="art/food/donut.svg" width="100" height="100" alt="Donut" loading="lazy"></li>
+          <li><img src="art/food/kids-meal.svg" width="100" height="100" alt="Kids Meal" loading="lazy"></li>
+          <li><img src="art/food/apple-pie.svg" width="100" height="100" alt="Apple Pie" loading="lazy"></li>
+        </ul>
+        </div>
+        <div>
+          <h3>things to put out</h3>
+          <p class="note">Pets that wag and blink, balloons that bob, and lights that twinkle.</p>
+        <ul class="tiles store">
+          <li><img src="art/store/dog.svg" width="100" height="100" alt="Dog" loading="lazy"></li>
+          <li><img src="art/store/cat.svg" width="100" height="100" alt="Cat" loading="lazy"></li>
+          <li><img src="art/store/balloons.svg" width="100" height="100" alt="Balloons" loading="lazy"></li>
+          <li><img src="art/store/fish-tank.svg" width="100" height="100" alt="Fish Tank" loading="lazy"></li>
+          <li><img src="art/store/kite.svg" width="100" height="100" alt="Kite" loading="lazy"></li>
+          <li><img src="art/store/snowman.svg" width="100" height="100" alt="Snowman" loading="lazy"></li>
+          <li><img src="art/store/frog.svg" width="100" height="100" alt="Frog" loading="lazy"></li>
+          <li><img src="art/store/birthday-cake.svg" width="100" height="100" alt="Birthday Cake" loading="lazy"></li>
+          <li><img src="art/store/christmas-tree.svg" width="100" height="100" alt="Christmas Tree" loading="lazy"></li>
+          <li><img src="art/store/bunny.svg" width="100" height="100" alt="Bunny" loading="lazy"></li>
+          <li><img src="art/store/plant.svg" width="100" height="100" alt="Plant" loading="lazy"></li>
+          <li><img src="art/store/space-picture.svg" width="100" height="100" alt="Space Picture" loading="lazy"></li>
+        </ul>
+        </div>
       </div>
+    </section>
+
+    <section class="band" aria-labelledby="grown-ups">
+      <h2 id="grown-ups">for grown-ups</h2>
+      <p class="intro">Made for children 5 and under, in the App Store's Kids category.</p>
+      <div class="grown-ups">
+        <div class="paper">
+          <h3>what it builds</h3>
+          <ul>
+            <li><strong>Communication:</strong> ordering and taking orders out loud, face to face.</li>
+            <li><strong>Listening:</strong> customers say their orders, and only those foods will do.</li>
+            <li><strong>Manners:</strong> every customer says please and thank you.</li>
+            <li><strong>Attention to detail:</strong> the two burgers and three kinds of chicken are there on purpose.</li>
+            <li><strong>Problem solving:</strong> an order can't be paid for until it's right.</li>
+            <li><strong>Patience:</strong> saving up pretend coins for a bigger decoration.</li>
+            <li><strong>Taking turns:</strong> in free play, everyone gets a go on both sides of the counter.</li>
+            <li><strong>Creativity:</strong> each child decorates their own restaurant.</li>
+          </ul>
+        </div>
+        <div class="paper">
+          <h3>what it doesn't do</h3>
+          <ul>
+            <li>No ads, no subscription and no in‑app purchases.</li>
+            <li>No accounts, no tracking, and nothing collected about your child.</li>
+            <li>It never goes online. Its pictures, voices and music are all built in.</li>
+          </ul>
+          <p>Your child's restaurant is saved on your device and in your own iCloud, where we can't see it, so it comes back if the app is reinstalled. Read our <a href="privacy/">privacy policy</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="menu">
+      <h2 id="menu">a printable drive‑thru menu</h2>
+      <div class="menu-teaser">
+        <div class="sheets" role="img" aria-label="The menu's two pages: the front, with the logo, how to play along, the entrees and the sides, and the back, with the drinks, desserts and holiday treats.">
+          <img class="back" src="menu/menu-back.png" width="816" height="1056" alt="" loading="lazy">
+          <img class="front" src="menu/menu-front.png" width="816" height="1056" alt="" loading="lazy">
+        </div>
+        <div class="words">
+          <p>Two pages to print front and back, with every food and its price, so the customer in free play has something to order from.</p>
+          <p>It's free. Leave your email, and we'll send it now, and each new menu as the seasons change.</p>
+          <a class="paper-button big" href="menu/">get the menu</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band closing" aria-labelledby="come-in">
+      <img class="taker" src="art/order-taker.svg" width="110" height="160" alt="" loading="lazy">
+      <h2 id="come-in">come on in</h2>
+      <p class="intro">carhop is on the App Store for iPad and iPhone, with no subscription, ads or in‑app purchases.</p>
+      <a class="badge placeholder" href="https://apps.apple.com/us/app/carhop-pretend-drive-thru/id6841743183" aria-label="Download carhop on the App Store">Apple's App Store badge</a>
     </section>
   </main>
   <footer>
-    <nav class="links">
-      <a href="https://www.instagram.com/playcarhop/" aria-label="@playcarhop on Instagram">@playcarhop</a>
-      <a href="mailto:hello@playcarhop.com">hello@playcarhop.com</a>
-      <a href="privacy/">privacy</a>
-      <a href="support/">support</a>
+    <nav class="columns" aria-label="more">
+      <div>
+        <h2>carhop</h2>
+        <ul>
+          <li><a href="about/">about us</a></li>
+          <li><a href="updates/">updates</a></li>
+          <li><a href="menu/">printable menu</a></li>
+          <li><a href="https://apps.apple.com/us/app/carhop-pretend-drive-thru/id6841743183">App Store</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>help</h2>
+        <ul>
+          <li><a href="support/">support</a></li>
+          <li><a href="contact/">contact</a></li>
+          <li><a href="privacy/">privacy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>follow</h2>
+        <ul>
+          <li><a href="https://www.instagram.com/playcarhop/">Instagram</a></li>
+          <li><a href="menu/#signup">newsletter</a></li>
+          <li><a href="updates/feed.xml">RSS feed</a></li>
+        </ul>
+      </div>
     </nav>
     <p class="made">made with love in tennessee <img src="heart.svg" width="100" height="100" alt=""><img src="butterfly.svg?v=2" width="100" height="100" alt=""></p>
     <a class="end" href="./" aria-label="carhop home"><img src="logo.svg" width="282" height="112" alt="carhop"></a>

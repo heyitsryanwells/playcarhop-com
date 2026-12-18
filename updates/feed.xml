@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>carhop updates</title>
+    <link>https://playcarhop.com/updates/</link>
+    <atom:link href="https://playcarhop.com/updates/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>What's new in carhop, the pretend drive-thru game for children.</description>
+    <language>en-us</language>
+    <item>
+      <title>now open on the App Store</title>
+      <link>https://playcarhop.com/updates/#now-open</link>
+      <guid isPermaLink="false">playcarhop.com/updates/now-open</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 +0000</pubDate>
+      <description>carhop is on the App Store for iPad and iPhone, with both ways to play. In free play, you and your child take turns at the window. Tap We&#x27;re Open! instead, and customers drive or walk up and say their orders out loud. Every order they serve earns pretend coins for the Store, which has more than 40 things to put out in and around the restaurant.</description>
+    </item>
+    <item>
+      <title>the holiday menu</title>
+      <link>https://playcarhop.com/updates/#holiday-menu</link>
+      <guid isPermaLink="false">playcarhop.com/updates/holiday-menu</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Until January 10, the menu has a holiday tab with seven winter treats: hot chocolate, a peppermint shake, a candy cane, gingerbread and snowflake cookies, a holiday donut and a cake pop. About half the customers in We&#x27;re Open! ask for one. The Store has a holiday shelf too, with a snowman, a Christmas tree, Santa&#x27;s sleigh and more, and the restaurant stays snowy until the end of February.</description>
+    </item>
+    <item>
+      <title>a printable drive-thru menu</title>
+      <link>https://playcarhop.com/updates/#printable-menu</link>
+      <guid isPermaLink="false">playcarhop.com/updates/printable-menu</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Our free drive-thru menu is two pages to print front and back, with every food and its price, so the customer in free play has something to order from.</description>
+    </item>
+  </channel>
+</rss>

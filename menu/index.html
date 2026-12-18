@@ -3,46 +3,98 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>be first in line · carhop</title>
-  <!-- The sign-up moved onto the home page on 2026-12-01. This address sends people on to it, and keeps
-       its link preview, so the links already shared still show the menu. -->
-  <meta http-equiv="refresh" content="0; url=../">
-  <link rel="canonical" href="https://playcarhop.com/">
-  <meta name="description" content="The carhop app is coming soon to iPad and iPhone. Leave your email for our launch announcement, and get a printable drive-thru menu now.">
+  <title>a printable drive-thru menu · carhop</title>
+  <meta name="description" content="A free printable drive-thru menu for carhop, the pretend drive-thru game for children on iPad and iPhone: every food and its price, to order from in free play.">
   <meta name="theme-color" content="#FFF6EA">
   <meta name="color-scheme" content="light">
+  <!-- Safari's Smart App Banner: on iPhone and iPad, a bar at the top with carhop's icon and a View button -->
+  <meta name="apple-itunes-app" content="app-id=6841743183">
+  <link rel="canonical" href="https://playcarhop.com/menu/">
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="carhop updates" href="https://playcarhop.com/updates/feed.xml">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://playcarhop.com/menu/">
   <meta property="og:site_name" content="carhop">
-  <meta property="og:title" content="be first in line · carhop">
-  <meta property="og:description" content="Hear the day carhop launches, and get a printable drive-thru menu now.">
-  <meta property="og:image" content="https://playcarhop.com/menu/og-image.png?v=3">
+  <meta property="og:title" content="a printable drive-thru menu · carhop">
+  <meta property="og:description" content="A free printable drive-thru menu for carhop: every food and its price, to order from in free play.">
+  <meta property="og:image" content="https://playcarhop.com/menu/og-image.png?v=4">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="The front page of carhop's printable drive-thru menu, full of foods and prices, beside the app icon and the words: coming soon to iPad and iPhone. Sign up for launch news and a printable drive-thru menu.">
+  <meta property="og:image:alt" content="The front page of carhop's printable drive-thru menu, full of foods and prices, beside the app icon and the words: a printable drive-thru menu, for carhop on iPad and iPhone.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="../site.css?v=3">
-  <style>
-    main { text-align: center; }
-    .lede { text-align: center; text-wrap: balance; }
-    .go { margin-top: 26px; font-size: 19px; font-weight: 700; }
-  </style>
+  <link rel="stylesheet" href="../site.css?v=4">
 </head>
 <body>
-  <a class="home" href="../" aria-label="carhop home"><img class="logo" src="../logo.svg" width="282" height="112" alt="carhop"></a>
-  <main>
-    <h1>be first in line</h1>
-    <p class="lede">The sign-up for our launch news and the printable drive-thru menu is on our home page now.</p>
-    <p class="go"><a href="../">go to playcarhop.com</a></p>
+  <header class="top">
+    <a class="brand" href="../" aria-label="carhop home"><img src="../logo.svg" width="282" height="112" alt="carhop"></a>
+    <nav class="nav" aria-label="pages">
+      <a href="../about/">about</a>
+      <a href="../updates/">updates</a>
+      <a href="../support/">support</a>
+      <a href="../contact/">contact</a>
+    </nav>
+    <a class="paper-button" href="https://apps.apple.com/us/app/carhop-pretend-drive-thru/id6841743183">get carhop</a>
+  </header>
+  <main class="menu-page">
+    <div class="words">
+      <h1>a printable drive‑thru menu</h1>
+      <p class="lede">Two pages to print front and back, with every food and its price, so the customer has something to order from.</p>
+      <!-- Posts straight to Kit's "drive-thru menu" form (10269021), as its HTML embed does, with no script:
+           Kit adds the address, sends the welcome email with the menu, and sends them on to menu/thanks/. -->
+      <form class="signup paper" id="signup" action="https://app.kit.com/forms/10269021/subscriptions" method="post">
+        <label for="email">get the menu by email, free</label>
+        <div class="row">
+          <input id="email" name="email_address" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com">
+          <button class="paper-button big" type="submit">send me the menu</button>
+        </div>
+        <p class="fine">We'll email you the menu now, each new menu as the seasons change, and news about carhop now and then.</p>
+        <p class="finer">We never share your email. Unsubscribe anytime. <a href="../privacy/">Privacy policy</a></p>
+      </form>
+    </div>
+    <div class="sheets" role="img" aria-label="The menu's two pages: the front, with the logo, how to play along, the entrees and the sides, and the back, with the drinks, desserts and holiday treats.">
+      <img class="back" src="menu-back.png" width="816" height="1056" alt="">
+      <img class="front" src="menu-front.png" width="816" height="1056" alt="">
+    </div>
+    <section class="how paper">
+      <h2>how to play along</h2>
+      <ol>
+        <li>Print the menu, or open it on your phone.</li>
+        <li>Open carhop and tap Free Play.</li>
+        <li>Your child orders from the menu.</li>
+        <li>You're the order taker: tap each food they ask for.</li>
+        <li>Tap Take Payment, and they swipe the play card.</li>
+        <li>Then swap. You order, and they take your order.</li>
+      </ol>
+    </section>
   </main>
   <footer>
-    <nav class="links">
-      <a href="https://www.instagram.com/playcarhop/" aria-label="@playcarhop on Instagram">@playcarhop</a>
-      <a href="mailto:hello@playcarhop.com">hello@playcarhop.com</a>
-      <a href="../privacy/">privacy</a>
-      <a href="../support/">support</a>
+    <nav class="columns" aria-label="more">
+      <div>
+        <h2>carhop</h2>
+        <ul>
+          <li><a href="../about/">about us</a></li>
+          <li><a href="../updates/">updates</a></li>
+          <li><a href="../menu/" aria-current="page">printable menu</a></li>
+          <li><a href="https://apps.apple.com/us/app/carhop-pretend-drive-thru/id6841743183">App Store</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>help</h2>
+        <ul>
+          <li><a href="../support/">support</a></li>
+          <li><a href="../contact/">contact</a></li>
+          <li><a href="../privacy/">privacy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>follow</h2>
+        <ul>
+          <li><a href="https://www.instagram.com/playcarhop/">Instagram</a></li>
+          <li><a href="../menu/#signup">newsletter</a></li>
+          <li><a href="../updates/feed.xml">RSS feed</a></li>
+        </ul>
+      </div>
     </nav>
     <p class="made">made with love in tennessee <img src="../heart.svg" width="100" height="100" alt=""><img src="../butterfly.svg?v=2" width="100" height="100" alt=""></p>
     <a class="end" href="../" aria-label="carhop home"><img src="../logo.svg" width="282" height="112" alt="carhop"></a>
