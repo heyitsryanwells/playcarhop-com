@@ -49,6 +49,10 @@ All drawn by the app repo's tools/site scripts, from the app's own art. Don't ed
 - `art.js`: the app's cut-paper car and customer parts (generated, don't edit by hand)
 - `art/`: foods, Store things, icons, the order taker and Ryan and McKenzie as carhop characters,
   and `pictures/`: screenshots for the web (make_site_art.py)
+- `art/app-store-badge.svg`: Apple's "Download on the App Store" badge, black, US English, the one
+  Apple's App Store Marketing Tools give for carhop (toolbox.marketingtools.apple.com, 2026-12-18).
+  It's Apple's own art: use it as it is, never redrawn, recoloured or cropped, at least 40 pixels tall
+  with a quarter of its height clear around it, and only as a link to carhop on the App Store
 - `og-image.png`: the link preview of every page but `menu/` (1200 x 630, "now open!" beside the home
   page's iPad, iPhone and order taker), by make_home_preview.py. The pages ask for it as
   `og-image.png?v=4`, so bump that when it changes
