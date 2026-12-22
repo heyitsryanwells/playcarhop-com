@@ -26,7 +26,7 @@ each page, so change them on every page. `site.css` styles them all; bump its `?
 - `contact/`: email links by topic, all to hello@playcarhop.com with the subject filled in
 - `support/`: the FAQ, which the App Store listing links to (keep its address)
 - `privacy/`: the privacy policy, which the App Store listing links to (keep its address)
-- `menu/`: the printable drive-thru menu and the sign-up for it. Its form posts straight to Kit's "drive-thru
+- `menu/`: the printable drive-thru menu, open to everyone, and a sign-up for new ones by email. Its form posts straight to Kit's "drive-thru
   menu" form (no script), which adds people at once (no confirmation email), sends the welcome email
   with the menu and, later, the newsletter, and sends them on to `menu/thanks/`. Beside it are the
   files the sign-up uses: `carhop-menu.pdf`, which the welcome email links to (keep it where it is),

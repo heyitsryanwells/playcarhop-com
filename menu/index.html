@@ -23,7 +23,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="The front page of carhop's printable drive-thru menu, full of foods and prices, beside the app icon and the words: a printable drive-thru menu, for carhop on iPad and iPhone.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="../site.css?v=4">
+  <link rel="stylesheet" href="../site.css?v=5">
 </head>
 <body>
   <header class="top">
@@ -40,23 +40,14 @@
   <main class="menu-page">
     <div class="words">
       <h1>a printable drive‑thru menu</h1>
-      <p class="lede">Every food in carhop and its price. Print it, or open it on another phone or tablet.</p>
-      <!-- Posts straight to Kit's "drive-thru menu" form (10269021), as its HTML embed does, with no script:
-           Kit adds the address, sends the welcome email with the menu, and sends them on to menu/thanks/. -->
-      <form class="signup paper" id="signup" action="https://app.kit.com/forms/10269021/subscriptions" method="post">
-        <label for="email">get the menu by email</label>
-        <div class="row">
-          <input id="email" name="email_address" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com">
-          <button class="paper-button big" type="submit">send me the menu</button>
-        </div>
-        <p class="fine">Subscribe to get it, plus app updates and new menus, sent straight to your inbox.</p>
-        <p class="finer">We never share your email. Unsubscribe anytime. <a href="../privacy/">Privacy policy</a></p>
-      </form>
+      <p class="lede">Print it, or open it on another phone or tablet.</p>
+      <!-- No sign-up needed: the app's menu sticker sends parents here for the current menu -->
+      <p class="open"><a class="paper-button big" href="carhop-menu.pdf">open the menu</a></p>
     </div>
-    <div class="sheets" role="img" aria-label="The menu's two pages: the front, with the logo, how to play along, the entrees and the sides, and the back, with the drinks, desserts and holiday treats.">
+    <a class="sheets" href="carhop-menu.pdf" aria-label="Open the menu's two pages: the front, with the logo, how to play along, the entrees and the sides, and the back, with the drinks, desserts and holiday treats.">
       <img class="back" src="menu-back.png" width="816" height="1056" alt="">
       <img class="front" src="menu-front.png" width="816" height="1056" alt="">
-    </div>
+    </a>
     <section class="how paper">
       <h2>how to play along</h2>
       <ol>
@@ -68,6 +59,18 @@
         <li>Then swap. You order, and they take your order.</li>
       </ol>
     </section>
+    <!-- For new menus as they come, not needed for this one. Posts straight to Kit's "drive-thru menu" form
+         (10269021), as its HTML embed does, with no script: Kit adds the address, sends the welcome email
+         with the menu, and sends them on to menu/thanks/. -->
+    <form class="signup paper" id="signup" action="https://app.kit.com/forms/10269021/subscriptions" method="post">
+      <label for="email">get new menus by email</label>
+      <div class="row">
+        <input id="email" name="email_address" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com">
+        <button class="paper-button big" type="submit">sign me up</button>
+      </div>
+      <p class="fine">The menu changes through the year. We'll send you each new one, plus app updates.</p>
+      <p class="finer">We never share your email. Unsubscribe anytime. <a href="../privacy/">Privacy policy</a></p>
+    </form>
   </main>
   <footer>
     <nav class="columns" aria-label="more">
