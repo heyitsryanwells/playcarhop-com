@@ -21,8 +21,10 @@ each page, so change them on every page. `site.css` styles them all; bump its `?
   (free play and We're Open!) and the Store, a peek inside (foods and Store things), for grown-ups
   (what it builds, what it doesn't do), the printable menu, and the badge again
 - `about/`: Ryan and McKenzie, as carhop characters
-- `updates/`: what's new, newest first, a card for each, and `updates/feed.xml`, its RSS feed. Add an
-  update to both, with the same words
+- `updates/`: a history of what's new, newest first, and `updates/feed.xml`, its RSS feed. Each version
+  gets a small card: a picture, its date and number, a title and a short bulleted list (sub-bullets for
+  the parts of one thing), with no links.
+  Add it to both, with the same words
 - `contact/`: email links by topic, all to hello@playcarhop.com with the subject filled in
 - `support/`: the FAQ, which the App Store listing links to (keep its address)
 - `privacy/`: the privacy policy, which the App Store listing links to (keep its address)
@@ -55,7 +57,7 @@ All drawn by the app repo's tools/site scripts, from the app's own art. Don't ed
   with a quarter of its height clear around it, and only as a link to carhop on the App Store
 - `og-image.png`: the link preview of every page but `menu/` (1200 x 630, "now open!" beside the home
   page's iPad, iPhone and order taker), by make_home_preview.py. The pages ask for it as
-  `og-image.png?v=4`, so bump that when it changes
+  `og-image.png?v=5`, so bump that when it changes
 - `logo.svg`, `apple-touch-icon.png`, `favicon.ico` (make_site_assets.py)
 - `heart.svg`, `butterfly.svg`: the footer's cut-paper heart and butterfly, and `menu-arrow.svg`,
   unused since 2026-12-01 (make_footer_art.py)

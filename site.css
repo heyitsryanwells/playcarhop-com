@@ -132,25 +132,27 @@ main { width: 100%; flex: 1; }
 .topic .write a { color: var(--blue-ink); }
 @media (min-width: 640px) { .topics { grid-template-columns: 1fr 1fr; } }
 
-/* updates: one card for each, newest first */
-.page .feed { list-style: none; padding: 0; margin-top: 30px; display: grid; gap: 22px; }
+/* updates: a history, newest first: a small card for each, with a short list and no links */
+.page .feed { list-style: none; padding: 0; margin-top: 30px; display: grid; gap: 18px; }
 .page .feed > li + li { margin-top: 0; }
-.entry { display: grid; grid-template-columns: 104px 1fr; gap: 6px 22px; padding: 22px 24px 20px; }
+.entry { display: grid; grid-template-columns: 72px 1fr; column-gap: 18px; padding: 18px 22px; }
 .entry > * { grid-column: 2; }
-.entry .pic { grid-column: 1; grid-row: 1 / span 6; align-self: start; width: 104px; height: 104px; display: grid; place-items: center; border-radius: 16px; background: var(--sky); overflow: hidden; }
-.entry .pic img { width: 88%; height: auto; }
-.entry .pic img.sheet { width: 64%; border-radius: 3px; box-shadow: 0 0 0 1px var(--fold); }
-.entry time { font-size: 14px; font-weight: 700; color: var(--muted); }
-.page .entry h2 { margin: 0; padding: 0; border: 0; font-size: 22px; }
-.page .entry p { margin: 0; font-size: 16.5px; }
-.entry .more { font-weight: 720; }
-.entry .more a { color: var(--blue-ink); }
+.entry .pic { grid-column: 1; grid-row: 1 / span 3; width: 72px; height: 72px; display: grid; place-items: center; border-radius: 14px; background: var(--sky); overflow: hidden; }
+.entry .pic img { width: 86%; height: auto; }
+.page .entry .when { margin: 0; font-size: 14px; line-height: 1.4; font-weight: 700; color: var(--muted); }
+.page .entry h2 { margin: 1px 0 0; padding: 0; border: 0; font-size: 20px; }
+.page .entry ul { margin-top: 5px; padding-left: 1.15em; list-style: disc; }
+.page .entry li { font-size: 16px; line-height: 1.5; }
+.page .entry li + li { margin-top: 1px; }
+.page .entry ul ul { margin-top: 0; padding-left: 1.2em; list-style: circle; }   /* the parts of the thing above them */
+.page .entry li li { font-size: 15px; color: var(--muted); }
 @media (max-width: 560px) {
-  .entry { grid-template-columns: 1fr; padding: 18px 18px 16px; }
-  .entry > * { grid-column: 1; }
-  .entry .pic { grid-row: auto; width: 100%; height: 132px; }
-  .entry .pic img { width: auto; height: 84%; }
-  .entry .pic img.sheet { width: auto; height: 90%; }
+  .entry { grid-template-columns: 56px 1fr; column-gap: 14px; padding: 16px 16px 15px; }
+  .entry .pic { grid-row: 1 / span 2; width: 56px; height: 56px; border-radius: 12px; }
+  .entry .when { align-self: end; }
+  .page .entry h2 { font-size: 19px; }
+  .entry > ul { grid-column: 1 / -1; }            /* under the picture, as wide as the card */
+  .page .entry > ul { margin-top: 9px; }
 }
 .follow { margin-top: 16px; text-align: center; font-size: 15px; font-weight: 600; color: var(--muted); }
 
