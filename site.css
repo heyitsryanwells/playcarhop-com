@@ -271,7 +271,7 @@ main { width: 100%; flex: 1; }
 .tiles.store img { width: 72%; }
 @media (min-width: 900px) { .tiles { grid-template-columns: repeat(9, 1fr); } .tiles.store { grid-template-columns: repeat(12, 1fr); } }
 
-/* for grown-ups: what it builds, and what it doesn't do */
+/* for grown-ups: what your child practices, and what carhop doesn't do */
 .grown-ups { display: grid; gap: 18px; margin-top: 30px; }
 .grown-ups .paper { padding: 22px 24px 20px; }
 .grown-ups ul { margin-top: 10px; padding-left: 1.3em; }
