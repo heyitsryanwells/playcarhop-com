@@ -36,6 +36,20 @@ each page, so change them on every page. `site.css` styles them all; bump its `?
   `paper-button.svg` and `paper-button-pressed.svg` (make_paper_button.py) and `og-image.png`, its link
   preview (make_menu_preview.py)
 
+- `404.html`: what GitHub Pages shows for an address that isn't there, like /Menu with a capital M.
+  It's served at any depth, so its links start with `/`; it's `noindex`
+
+## Search
+
+- `robots.txt` lets every crawler in, search engines' and AI assistants' alike, and points them to
+  `sitemap.xml`. When a page's words change, set its `lastmod` to that day, and leave the others: Google
+  goes by the dates only while they're right. `menu/thanks/` stays out of it (`noindex`)
+- `index.html` has structured data (JSON-LD) that says which carhop this is, since the name is also a
+  job and a used-car dealer's. It says only what the page says, with no price and no ratings: change them together
+- `support/`'s questions are the ones parents ask, and each answer names carhop or says enough to
+  make sense quoted by itself. Each page has its own title and description, and `og:description`
+  says the same as the description (but on `privacy/` and `menu/thanks/`)
+
 ## Pictures
 
 All drawn by the app repo's tools/site scripts, from the app's own art. Don't edit them by hand.

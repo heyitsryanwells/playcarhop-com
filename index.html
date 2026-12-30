@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>carhop · a pretend drive-thru game for children</title>
-  <meta name="description" content="A pretend drive-thru game made for children, now on the App Store for iPad and iPhone. No subscription, no ads, no in-app purchases and no accounts.">
+  <meta name="description" content="carhop is a pretend drive-thru game for children, on iPad and iPhone. Customers order out loud, and your child takes the order. No subscription and no ads.">
   <meta name="theme-color" content="#FFF6EA">
   <meta name="color-scheme" content="light">
   <!-- Safari's Smart App Banner: on iPhone and iPad, a bar at the top with carhop's icon and a View button -->
@@ -16,13 +16,79 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://playcarhop.com/">
   <meta property="og:site_name" content="carhop">
-  <meta property="og:title" content="carhop · now open">
-  <meta property="og:description" content="A pretend drive-thru game made for children, now on the App Store for iPad and iPhone. No subscription, no ads, no in-app purchases and no accounts.">
+  <meta property="og:title" content="carhop · a pretend drive-thru game for children">
+  <meta property="og:description" content="carhop is a pretend drive-thru game for children, on iPad and iPhone. Customers order out loud, and your child takes the order. No subscription and no ads.">
   <meta property="og:image" content="https://playcarhop.com/og-image.png?v=5">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="carhop on an iPad, its drive-thru with a Grand Opening banner and a sign that says now open, an iPhone with a customer's order, and the order taker holding up her tray, beside the words now open, on the App Store for iPad and iPhone.">
   <meta name="twitter:card" content="summary_large_image">
+  <!-- For search engines: which carhop this is. Only what the page says, so change them together; no price or ratings -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://playcarhop.com/#website",
+        "name": "carhop",
+        "alternateName": [
+          "playcarhop",
+          "playcarhop.com"
+        ],
+        "url": "https://playcarhop.com/",
+        "publisher": {
+          "@id": "https://playcarhop.com/#organization"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://playcarhop.com/#organization",
+        "name": "carhop",
+        "url": "https://playcarhop.com/",
+        "logo": "https://playcarhop.com/apple-touch-icon.png",
+        "sameAs": [
+          "https://www.instagram.com/playcarhop/"
+        ]
+      },
+      {
+        "@type": "VideoGame",
+        "@id": "https://playcarhop.com/#game",
+        "name": "carhop",
+        "disambiguatingDescription": "A pretend drive-thru game for children, for iPad and iPhone",
+        "description": "carhop is a pretend drive-thru game for children, on the App Store for iPad and iPhone. In free play, you order and your child takes the order, then you swap. In We're Open!, customers drive up or walk in and say their orders out loud.",
+        "url": "https://playcarhop.com/",
+        "image": "https://playcarhop.com/og-image.png",
+        "screenshot": [
+          "https://playcarhop.com/pictures/ipad-free-play.jpg",
+          "https://playcarhop.com/pictures/ipad-thanks.jpg",
+          "https://playcarhop.com/pictures/ipad-decorate.jpg"
+        ],
+        "applicationCategory": "GameApplication",
+        "gamePlatform": [
+          "iPad",
+          "iPhone"
+        ],
+        "audience": {
+          "@type": "Audience",
+          "audienceType": "children"
+        },
+        "featureList": [
+          "No subscription, no ads, no in-app purchases and no accounts",
+          "Works offline",
+          "No reading needed"
+        ],
+        "installUrl": "https://apps.apple.com/app/apple-store/id6841743183?pt=129910710&ct=site&mt=8",
+        "sameAs": [
+          "https://apps.apple.com/us/app/carhop-pretend-drive-thru/id6841743183"
+        ],
+        "publisher": {
+          "@id": "https://playcarhop.com/#organization"
+        }
+      }
+    ]
+  }
+  </script>
   <link rel="stylesheet" href="site.css?v=6">
   <script src="art.js?v=4" defer></script>
   <script src="drive-thru.js?v=3" defer></script>
@@ -62,7 +128,7 @@
     </section>
 
     <section class="band" aria-labelledby="promises">
-      <h2 id="promises" class="hidden">what you can count on</h2>
+      <h2 id="promises" class="hidden">what carhop is like</h2>
       <div class="promises">
         <div class="promise paper">
           <img src="art/finish-day.svg" width="100" height="100" alt="">
@@ -72,7 +138,7 @@
         <div class="promise paper">
           <img src="art/narration-on.svg" width="100" height="100" alt="">
           <h3>listening and talking</h3>
-          <p>Customers say their orders out loud, and your child listens for each food. In free play, you order face to face. No reading needed.</p>
+          <p>Customers say their orders out loud, and in free play the customer is you. No reading needed.</p>
         </div>
         <div class="promise paper">
           <img src="art/coin.svg" width="100" height="100" alt="">
@@ -82,35 +148,33 @@
         <div class="promise paper">
           <img src="art/home.svg" width="100" height="100" alt="">
           <h3>plays anywhere</h3>
-          <p>It works offline. No accounts and nothing to sign up for.</p>
+          <p>It works offline, and there's nothing to sign up for.</p>
         </div>
       </div>
     </section>
 
     <section class="band" aria-labelledby="ways">
       <h2 id="ways">two ways to play</h2>
-      <p class="intro">Take turns at the window with your child, or open the restaurant and let the customers come to them.</p>
       <div class="feature">
         <div class="ipad"><img src="pictures/ipad-free-play.jpg" width="1200" height="900" alt="Free play on an iPad: the menu's entrees on the left, and an order of a smashburger, fries, a lemonade and a strawberry shake on the right, with Take Payment under it." loading="lazy"></div>
         <div class="words">
           <h3>free play</h3>
-          <p>You and your child take turns. One of you orders, and the other taps each food in and takes the payment with the play card. Then you swap.</p>
-          <p>Print our <a href="menu/">drive‑thru menu</a>, and the customer has something to order from.</p>
+          <p>You order. Your child taps in each food and takes payment with the play card. Then you swap.</p>
+          <p>Print our free <a href="menu/">drive‑thru menu</a> and order from that.</p>
         </div>
       </div>
       <div class="feature flip">
         <div class="ipad"><img src="pictures/ipad-thanks.jpg" width="1200" height="900" alt="We're Open! on an iPad: a customer waves bye from her car at the snowy drive-thru, decorated with holiday lights, a wreath, a snowman and Santa's sleigh, after earning four pretend coins." loading="lazy"></div>
         <div class="words">
           <h3>we're open!</h3>
-          <p>Customers drive up or walk in and say their orders out loud. Your child finds each food, takes the payment, and earns pretend coins, with a tip for being quick.</p>
+          <p>Customers drive up or walk in and tell your child what they'd like. Every order earns pretend coins, with a bigger tip for being quick.</p>
         </div>
       </div>
       <div class="feature">
         <div class="ipad"><img src="pictures/ipad-decorate.jpg" width="1200" height="900" alt="Decorating the outside of the restaurant on an iPad: a wreath, a snowman, a reindeer and Santa's sleigh put out around the drive-thru." loading="lazy"></div>
         <div class="words">
           <h3>save up, then decorate</h3>
-          <p>The coins buy things for the restaurant in the Store: pets, lights, pictures, menu boards and more, over 40 in all.</p>
-          <p>Your child puts them out anywhere, inside and out, and the customers see them as they come and go.</p>
+          <p>The coins buy decorations from the Store, over 40 in all. Your child can put them anywhere, inside and out.</p>
         </div>
       </div>
     </section>
@@ -144,7 +208,7 @@
         </div>
         <div>
           <h3>a lot of decorations</h3>
-          <p class="note">Pets that wag and blink, balloons that bob, and lights that twinkle.</p>
+          <p class="note">The dog wags its tail, and the frog blinks.</p>
         <ul class="tiles store">
           <li><img src="art/store/dog.svg" width="100" height="100" alt="Dog" loading="lazy"></li>
           <li><img src="art/store/cat.svg" width="100" height="100" alt="Cat" loading="lazy"></li>
@@ -195,8 +259,8 @@
           <img class="front" src="menu/menu-front.png" width="816" height="1056" alt="" loading="lazy">
         </div>
         <div class="words">
-          <p>Print it, or open it on another phone or tablet. Your child orders from it while you take the order in carhop, then you swap.</p>
-          <p>It's free. If you'd like, we'll email you each new menu, plus app updates.</p>
+          <p>Print it, or open it on another phone or tablet. Your child orders from it while you take the order in carhop.</p>
+          <p>It's free, and we can email you new menus and app updates.</p>
           <a class="paper-button big" href="menu/">get the menu</a>
         </div>
       </div>
@@ -205,7 +269,7 @@
     <section class="band closing" aria-labelledby="come-in">
       <img class="taker" src="art/order-taker.svg" width="110" height="160" alt="" loading="lazy">
       <h2 id="come-in">come on in</h2>
-      <p class="intro">carhop is on the App Store for iPad and iPhone, with no subscription, ads or in‑app purchases.</p>
+      <p class="intro">For iPad and iPhone, with no subscription.</p>
       <a class="badge" href="https://apps.apple.com/app/apple-store/id6841743183?pt=129910710&amp;ct=site&amp;mt=8"><img src="art/app-store-badge.svg" width="120" height="40" alt="Download on the App Store"></a>
     </section>
   </main>
