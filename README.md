@@ -17,9 +17,10 @@ each page, so change them on every page. `site.css` styles them all; bump its `?
 
 - `index.html`: the home page. First "now open!": the drive-thru live on an iPad (`drive-thru-wide.svg`,
   animated by `art.js` and `drive-thru.js`), a customer's order on an iPhone in front of it and the
-  order taker beside them, then the App Store badge. Below: four promises, the two ways to play
-  (free play and We're Open!) and the Store, a peek inside (foods and Store things), for grown-ups
-  (what it builds, what it doesn't do), the printable menu, and the badge again
+  order taker beside them, then the App Store badge. Below: five promises under icons that
+  move (`art/moving/`), the two ways to play (free play and We're Open!) and decorating, the foods and
+  decorations, "hi, grown-ups" (what your child practices, what makes carhop safe), the printable menu,
+  and the badge again
 - `about/`: Ryan and McKenzie, as carhop characters
 - `updates/`: a history of what's new, newest first, and `updates/feed.xml`, its RSS feed. Each version
   gets a small card: a picture, its date and number, a title and a short bulleted list (sub-bullets for
