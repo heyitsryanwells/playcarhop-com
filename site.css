@@ -241,14 +241,19 @@ main { width: 100%; flex: 1; }
 .home h3 { font-size: 22px; font-weight: 760; line-height: 1.25; }
 .home p { font-size: 17px; line-height: 1.6; text-wrap: pretty; }
 
-/* the promises: on the page itself, each under an icon that moves (art/moving), two by two, or four across
-   where there's room */
-.promises { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 36px; margin-top: 30px; }
-@media (min-width: 960px) { .promises { grid-template-columns: repeat(4, 1fr); } }
-.promise { text-align: center; }
+/* the promises: on the page itself, each under an icon that moves (art/moving): two to a row on phones,
+   three on tablets, all five on laptops, a short last row in the middle */
+.promises { display: flex; flex-wrap: wrap; justify-content: center; gap: 48px 36px; margin-top: 30px; }
+.promise { flex: 0 0 calc((100% - 36px) / 2); text-align: center; }
 .promise img { display: block; width: 112px; height: 112px; margin: 0 auto; }
 .promise h3 { margin-top: 14px; font-size: 21px; }
 .home .promise p { max-width: 270px; margin: 8px auto 0; font-size: 16px; line-height: 1.5; text-wrap: balance; }
+@media (min-width: 700px) { .promise { flex-basis: calc((100% - 72px) / 3 - 0.1px); } }
+@media (min-width: 1120px) {
+  .promises { column-gap: 24px; }
+  .promise { flex-basis: calc((100% - 96px) / 5 - 0.1px); }
+  .promise h3 { font-size: 19px; }
+}
 
 /* the ways to play: the iPad beside the words, turn about */
 .feature { display: grid; gap: 22px 56px; align-items: center; margin-top: clamp(34px, 6vh, 60px); }
@@ -300,6 +305,7 @@ main { width: 100%; flex: 1; }
 /* phones: the promises two across, the foods and things six across */
 @media (max-width: 560px) {
   .promises { gap: 36px 18px; }
+  .promise { flex-basis: calc((100% - 18px) / 2); }
   .promise img { width: 84px; height: 84px; }
   .promise h3 { margin-top: 10px; font-size: 17px; }
   .home .promise p { margin-top: 6px; font-size: 14.5px; line-height: 1.45; }
