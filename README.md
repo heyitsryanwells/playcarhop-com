@@ -72,7 +72,7 @@ All drawn by the app repo's tools/site scripts, from the app's own art. Don't ed
   with a quarter of its height clear around it, and only as a link to carhop on the App Store
 - `og-image.png`: the link preview of every page but `menu/` (1200 x 630, "now open!" beside the home
   page's iPad, iPhone and order taker), by make_home_preview.py. The pages ask for it as
-  `og-image.png?v=5`, so bump that when it changes
+  `og-image.png?v=6`, so bump that when it changes
 - `logo.svg`, `apple-touch-icon.png`, `favicon.ico` (make_site_assets.py)
 - `heart.svg`, `butterfly.svg`: the footer's cut-paper heart and butterfly, and `menu-arrow.svg`,
   unused since 2026-12-01 (make_footer_art.py)
