@@ -72,7 +72,7 @@ All drawn by the app repo's tools/site scripts, from the app's own art. Don't ed
   with a quarter of its height clear around it, and only as a link to carhop on the App Store
 - `og-image.png`: the link preview of every page but `menu/` (1200 x 630, "now open!" beside the home
   page's iPad, iPhone and order taker), by make_home_preview.py. The pages ask for it as
-  `og-image.png?v=6`, so bump that when it changes
+  `og-image.png?v=7`, so bump that when it changes
 - `logo.svg`, `apple-touch-icon.png`, `favicon.ico` (make_site_assets.py)
 - `heart.svg`, `butterfly.svg`: the footer's cut-paper heart and butterfly, and `menu-arrow.svg`,
   unused since 2026-12-01 (make_footer_art.py)
@@ -84,7 +84,8 @@ All drawn by the app repo's tools/site scripts, from the app's own art. Don't ed
   early (`rel="preload"`). It's served from here, so no request goes anywhere else.
   A picture can't use the page's font, so the words on the drive-thru window's sign are drawn as shapes
   (make_scene_data.py). Nunito (`nunito-latin.woff2`, with its licence, `OFL.txt`) was the site's font
-  until then: no page uses it now, but the scripts that draw the link previews read it from here
+  until then: no page or picture on the site uses it now, but the script that draws the App Store's
+  screenshots reads it from here
 - `CNAME` keeps the custom domain on every deploy; `.nojekyll` serves the files as they are
 
 To check it locally, serve the folder (`python3 -m http.server`) and open it in a browser.
