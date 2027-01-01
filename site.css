@@ -43,7 +43,7 @@ img, svg { display: block; }
 a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 a:hover, a:focus-visible { color: var(--blue-ink); }
 strong { font-weight: 720; }
-.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap !important; }
 
 /* --- The header on every page: the logo, the pages, and a way to the App Store ------------------- */
 .top { width: 100%; max-width: var(--wide); display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; }
@@ -158,6 +158,7 @@ main { width: 100%; flex: 1; }
 .signup .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
 .signup input { flex: 1 1 200px; min-width: 0; font: inherit; font-size: 18px; line-height: 1.8; text-indent: 3px; color: var(--navy); padding: 8px 13px;
                 border: 2px solid var(--fold); border-radius: 14px; background: var(--paper); }
+.signup input::placeholder { line-height: inherit; overflow: visible; }   /* or the example's tails are cut off */
 .signup input:focus { outline: 3px solid var(--blue); outline-offset: 1px; border-color: var(--blue); }
 .signup .paper-button { flex: 1 1 auto; }
 .fine { margin-top: 10px; font-size: 14px; line-height: 1.5; font-weight: 560; color: var(--muted); text-wrap: balance; }

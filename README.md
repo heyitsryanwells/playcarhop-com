@@ -80,8 +80,8 @@ All drawn by the app repo's tools/site scripts, from the app's own art. Don't ed
   (make_email_art.py); re-run it when the logo, heart, butterfly or menu change
 - `fonts/`: carhop's own lettering, which every word on every page is set in, in four weights:
   Regular, SemiBold, Bold and Black (`carhop-*.woff`, by the app repo's make_carhop_font.py, whose
-  copies these are). `site.css` says which weights each stands in for, and every page fetches the three
-  its first screen uses early (`rel="preload"`). It's served from here, so no request goes anywhere else.
+  copies these are). `site.css` says which weights each stands in for, and every page asks for all four
+  early (`rel="preload"`). It's served from here, so no request goes anywhere else.
   A picture can't use the page's font, so the words on the drive-thru window's sign are drawn as shapes
   (make_scene_data.py). Nunito (`nunito-latin.woff2`, with its licence, `OFL.txt`) was the site's font
   until then: no page uses it now, but the scripts that draw the link previews read it from here
